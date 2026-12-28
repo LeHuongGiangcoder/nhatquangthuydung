@@ -1073,10 +1073,43 @@
     transform-origin: 60% 90%;
   }
 
-  /* ── 3. Loggia: tấm giấy treo giữa khoảng trời trong vòm ── */
+  /* ── 3. Loggia: chữ thẳng trên khoảng trời trong vòm ──
+     Mực xanh đêm thay cho ô-liu: cùng gam với trời nên hoà vào tranh mà vẫn
+     đủ tương phản. */
+  .pane--agenda {
+    --color-olive: #1f2c47;
+    --color-olive-soft: #2b3954;
+  }
   .pane--agenda .pane-body {
-    padding-top: calc(var(--u) * 150);
-    padding-inline: calc(var(--u) * 52);
+    padding-top: calc(var(--u) * 134);
+  }
+  .pane--agenda .section-head {
+    gap: calc(var(--u) * 8);
+  }
+  /* Gọn hơn tiêu đề chung để không chạm cành lá bên trái vòm */
+  .pane--agenda .eyebrow {
+    letter-spacing: 0.18em;
+  }
+  .pane--agenda .display-2 {
+    font-size: calc(var(--u) * 30);
+  }
+  /* Lớp mây mỏng sau chữ, tan hết trước khi chạm hai cột */
+  .pane--agenda .pane-body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: calc(var(--u) * 42);
+    right: calc(var(--u) * 42);
+    top: calc(var(--u) * 100);
+    bottom: calc(var(--u) * -24);
+    background:
+      radial-gradient(50% 26% at 50% 20%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 100%),
+      radial-gradient(50% 42% at 50% 64%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+  .pane--agenda .section-divider {
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
   }
   .agenda-list {
     margin: calc(var(--u) * 14) 0 0;
@@ -1084,37 +1117,44 @@
     list-style: none;
     text-align: left;
   }
+  /* Giờ | nét chỉ trắng thẳng đứng | nội dung */
   .agenda-item {
     display: grid;
-    grid-template-columns: calc(var(--u) * 62) minmax(0, 1fr);
+    grid-template-columns: calc(var(--u) * 62) auto;
     align-items: center;
-    column-gap: calc(var(--u) * 14);
-    padding-block: calc(var(--u) * 11);
-  }
-  .agenda-item + .agenda-item {
-    border-top: 1px solid rgba(196, 162, 86, 0.38);
+    height: calc(var(--u) * 55);
   }
   .agenda-item p,
   .agenda-item h3 {
     margin: 0;
   }
+  .agenda-event {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: calc(var(--u) * 16);
+    border-left: 1px solid rgba(255, 255, 255, 0.95);
+  }
   .agenda-time {
     font-family: var(--font-display);
     font-size: calc(var(--u) * 20);
+    font-weight: 500;
     font-variant-numeric: lining-nums;
     line-height: 1;
-    color: #8a6a24;
+    color: var(--color-olive);
   }
   .agenda-title {
     font-family: var(--font-display);
-    font-size: calc(var(--u) * 17);
-    font-weight: 500;
+    font-size: calc(var(--u) * 17.5);
+    font-weight: 600;
     line-height: 1.25;
     color: var(--color-olive);
   }
   .pane-body .agenda-item .body-text {
-    font-size: calc(var(--u) * 14.5);
-    line-height: 1.4;
+    font-size: calc(var(--u) * 15);
+    font-weight: 500;
+    line-height: 1.35;
   }
 
   /* ── 4. Lối đi trong vườn: hai ca sĩ đứng trên lối ──
