@@ -1081,14 +1081,14 @@
     --color-olive-soft: #2b3954;
   }
   .pane--agenda .pane-body {
-    padding-top: calc(var(--u) * 134);
+    padding-top: calc(var(--u) * 141);
   }
   .pane--agenda .section-head {
     gap: calc(var(--u) * 8);
   }
   /* Gọn hơn tiêu đề chung để không chạm cành lá bên trái vòm */
   .pane--agenda .eyebrow {
-    letter-spacing: 0.18em;
+    letter-spacing: 0.12em;
   }
   .pane--agenda .display-2 {
     font-size: calc(var(--u) * 30);
@@ -1122,7 +1122,7 @@
     display: grid;
     grid-template-columns: calc(var(--u) * 62) auto;
     align-items: center;
-    height: calc(var(--u) * 55);
+    height: calc(var(--u) * 54);
   }
   .agenda-item p,
   .agenda-item h3 {
@@ -1160,7 +1160,7 @@
   /* ── 4. Lối đi trong vườn: hai ca sĩ đứng trên lối ──
      Lối đi hẹp dần về phía xa, nên chữ càng lên cao càng phải gọn. */
   .pane--artists .pane-body {
-    padding-top: calc(var(--u) * 140);
+    padding-top: calc(var(--u) * 151);
   }
   .pane--artists .section-head .eyebrow {
     font-size: calc(var(--u) * 10);
@@ -1176,9 +1176,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: calc(var(--u) * 10);
+    gap: calc(var(--u) * 8);
     width: calc(var(--u) * 216);
-    margin-top: calc(var(--u) * 10);
+    margin-top: calc(var(--u) * 6);
   }
   .artist-intro .body-text {
     font-size: calc(var(--u) * 13.5);
@@ -1203,7 +1203,7 @@
     display: grid;
     grid-template-columns: repeat(2, calc(var(--u) * 112));
     gap: calc(var(--u) * 12);
-    margin: calc(var(--u) * 10) 0 0;
+    margin: calc(var(--u) * 16) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -1235,8 +1235,12 @@
 
   /* ── 5. Vòm lễ đường: bảng màu trên tấm rèm trắng ── */
   .pane--dresscode .pane-body {
-    padding-top: calc(var(--u) * 104);
+    padding-top: calc(var(--u) * 90);
     padding-inline: calc(var(--u) * 58);
+  }
+  /* Nhỏ hơn một bậc để không chạm cành hoa vươn lên bên trái */
+  .pane--dresscode .quote {
+    font-size: calc(var(--u) * 13.5);
   }
   .dress-note {
     display: flex;
@@ -1246,9 +1250,9 @@
   }
   .swatch-grid {
     display: grid;
-    grid-template-columns: repeat(4, calc(var(--u) * 46));
-    gap: calc(var(--u) * 16) calc(var(--u) * 14);
-    margin: calc(var(--u) * 26) 0 0;
+    grid-template-columns: repeat(4, calc(var(--u) * 41));
+    gap: calc(var(--u) * 14) calc(var(--u) * 13);
+    margin: calc(var(--u) * 20) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -1292,17 +1296,21 @@
 
   /* ── 7. Hoàng hôn trên hồ: lời cảm ơn ── */
   .pane--thank-you .pane-body {
-    padding-top: calc(var(--u) * 94);
+    padding-top: calc(var(--u) * 76);
+  }
+  .pane--thank-you .body-text {
+    font-size: calc(var(--u) * 14);
+    line-height: 1.5;
   }
   .ty-ribbon {
     left: calc(var(--u) * 3.5);
-    top: calc(var(--u) * 8);
+    top: calc(var(--u) * -8);
     width: calc(var(--u) * 368);
   }
   .ty-box {
     position: relative;
-    width: calc(var(--u) * 214);
-    margin-block: calc(var(--u) * 10) calc(var(--u) * 8);
+    width: calc(var(--u) * 180);
+    margin-block: calc(var(--u) * 6) calc(var(--u) * 6);
   }
   .ty-box-art {
     display: block;
