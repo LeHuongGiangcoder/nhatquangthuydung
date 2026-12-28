@@ -24,6 +24,8 @@ export const ART_H = 1920;
 export const HEART = { x: 540, y: 1312 };
 
 const { sin, cos } = Math;
+/** Phần quãng đường gốc đã bơi sẵn lúc mở trang: hai chú đứng gần nhau hơn. */
+const START = 0.4;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => x * x * (3 - 2 * x);
 const mix = (a: number, b: number, u: number) => a + (b - a) * u;
@@ -85,7 +87,8 @@ function prepare(img: HTMLImageElement, left: boolean): Bird {
 
 function pose(b: Bird, p: number, t: number) {
   const L = b.dir === 1;
-  const u = ease(clamp((p - (L ? 0 : 0.033)) / (L ? 1 : 0.967)));
+  // Hai chú xuất phát đã gần nhau (START của quãng đường gốc), nên bơi ngắn.
+  const u = START + (1 - START) * ease(clamp((p - (L ? 0 : 0.033)) / (L ? 1 : 0.967)));
   const remaining = 1 - u;
   const sweep = sin(u * Math.PI);
   const x = mix(L ? 326 : 776, 540, u) + sweep * (L ? -8 : -12);
@@ -293,7 +296,7 @@ export function mountSwanRiver(canvas: HTMLCanvasElement, opts: Options = {}): S
   document.addEventListener("visibilitychange", visibility);
 
   const ready = Promise.all(
-    ["river", "swan-left", "swan-right"].map((n) => load(`${base}${n}.webp`)),
+    ["river-floral", "swan-left", "swan-right"].map((n) => load(`${base}${n}.webp`)),
   ).then(([river, left, right]) => {
     if (disposed) return;
     bg = river;

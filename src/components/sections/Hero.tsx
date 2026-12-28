@@ -7,7 +7,7 @@ import { Backdrop, Ornament } from "@/components/Pane";
 import { Reveal } from "@/components/Reveal";
 import { SwanIntro } from "@/components/SwanIntro";
 import { ART } from "@/lib/layers";
-import { COUPLE, HERO, MONOGRAM } from "@/lib/content";
+import { COUPLE, HERO } from "@/lib/content";
 
 type HeroProps = {
   /** Tên khách lấy từ link riêng; bỏ trống thì dùng lời chào chung. */
@@ -18,7 +18,7 @@ type HeroProps = {
    HERO — LÂU ĐÀI, RÈM VÀ ĐÈN CHÙM
 
    Màn chào là đôi thiên nga (SwanIntro): bấm "Mở thiệp", hai chú bơi lại
-   thành trái tim và hero hiện ra qua lỗ trái tim đó.
+   thành trái tim, rồi màn chào tan dần ra từ chỗ đó để lộ hero.
 
    Nền là lát đầu của tranh Como. Trên khoảng trời treo hai tấm rèm và đèn
    chùm, chú rể ngồi đánh đàn trước đài phun nước; toạ độ của chúng nằm trong globals.css (.sc-*),
@@ -210,18 +210,6 @@ export function Hero({ guestName }: HeroProps = {}) {
             không dùng thang rem chung của site: cảnh vườn co theo khung mà
             chữ giữ nguyên px thì trên máy thấp như SE chữ tràn xuống đè lên
             lâu đài. */}
-        <Reveal className="w-full" when={live}>
-          <Image
-            src={MONOGRAM.src}
-            alt="Monogram Nhật Quang & Thùy Dung"
-            width={MONOGRAM.w}
-            height={MONOGRAM.h}
-            loading="eager"
-            sizes="(max-width: 640px) 13vw, 80px"
-            className="sc-card-mono mx-auto block h-auto"
-          />
-        </Reveal>
-
         <Reveal delay={1} className="sc-row sc-row--guest" when={live}>
           <p className="guest-line">
             {HERO.greeting}, {guestName?.trim() || HERO.guest}

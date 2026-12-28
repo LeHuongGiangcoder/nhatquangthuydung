@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Amp } from "@/components/Amp";
-import { COUPLE } from "@/lib/content";
+import Image from "next/image";
+import { COUPLE, MONOGRAM } from "@/lib/content";
 import { ART_H, ART_W, HEART, mountSwanRiver, type SwanRiver } from "@/lib/swanRiver";
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -10,9 +11,8 @@ import { ART_H, ART_W, HEART, mountSwanRiver, type SwanRiver } from "@/lib/swanR
 
    Màn chào phủ kín trang: dòng sông, lâu đài, hai chú thiên nga dập dềnh ở hai
    phía. Khách bấm "Mở thiệp" → chữ tan đi, hai chú bơi về phía nhau → đúng
-   khoảnh khắc đầu chạm đầu thành trái tim, một lỗ hình trái tim mở ra từ
-   chính khoảng trống giữa hai chiếc cổ và lớn dần tới khi nuốt trọn màn hình,
-   để lộ hero phía dưới. Người xem đi XUYÊN QUA trái tim để vào thiệp.
+   khoảnh khắc đầu chạm đầu thành trái tim, màn chào tan dần ra từ đúng chỗ
+   hai chú gặp nhau, như ánh sáng loang trên mặt nước, để lộ hero phía dưới.
 
    Tranh giữ nguyên tỉ lệ 9:16 (contain), không crop: crop theo màn dọc là
    mất đuôi chú thiên nga bên trái ở tư thế xuất phát và mất luôn mép giấy
@@ -20,11 +20,11 @@ import { ART_H, ART_W, HEART, mountSwanRiver, type SwanRiver } from "@/lib/swanR
    ─────────────────────────────────────────────────────────────────────────── */
 
 /** Giây từ lúc bấm tới lúc hai chú chạm đầu. */
-const SWIM_S = 5.5;
+const SWIM_S = 3.2;
 /** Dừng lại ngắm trái tim một nhịp trước khi mở. */
-const HOLD_MS = 450;
-/** Thời lượng lỗ trái tim nở ra. Khớp với .si--reveal trong globals.css. */
-const REVEAL_MS = 1700;
+const HOLD_MS = 650;
+/** Thời lượng màn chào tan ra. Khớp với .si--reveal trong globals.css. */
+const REVEAL_MS = 2600;
 
 type Phase = "idle" | "swim" | "reveal";
 
@@ -55,13 +55,13 @@ export function SwanIntro({ onReveal }: { onReveal: () => void }) {
       const root = rootRef.current;
       const art = artRef.current;
       if (root && art) {
-        // Toạ độ thật của trái tim trên màn hình — lỗ mở ra đúng chỗ đó.
+        // Toạ độ thật của trái tim trên màn hình: màn chào tan ra từ đúng chỗ đó.
         const r = art.getBoundingClientRect();
         root.style.setProperty("--hx", `${r.left + (r.width * HEART.x) / ART_W}px`);
         root.style.setProperty("--hy", `${r.top + (r.height * HEART.y) / ART_H}px`);
       }
       setPhase("reveal");
-      // Hero bắt đầu dựng NGAY khi lỗ trái tim mở, để khách nhìn qua trái tim
+      // Hero bắt đầu dựng NGAY khi màn chào bắt đầu tan, để khách nhìn qua đó
       // thấy khu vườn, rèm và đèn đang hiện lên chứ không phải một cảnh đã xong.
       onRevealRef.current();
       pending.push(
@@ -123,6 +123,15 @@ export function SwanIntro({ onReveal }: { onReveal: () => void }) {
         />
 
         <div className="si-copy">
+          <Image
+            src={MONOGRAM.src}
+            alt="Monogram Nhật Quang & Thùy Dung"
+            width={MONOGRAM.w}
+            height={MONOGRAM.h}
+            priority
+            sizes="64px"
+            className="si-mono"
+          />
           <p className="eyebrow si-eyebrow">Chào mừng đến đám cưới của</p>
           <p className="display-1 si-name">{COUPLE.groom}</p>
           <Amp />

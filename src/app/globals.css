@@ -673,20 +673,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: calc(var(--u) * 146) calc(var(--u) * 40) 0;
+    padding: calc(var(--u) * 209) calc(var(--u) * 40) 0;
     text-align: center;
   }
 
-  .sc-card-mono {
-    width: calc(var(--u) * 38);
-  }
 
   .sc-row {
     width: 100%;
   }
   .sc-row--guest {
     max-width: calc(var(--u) * 280);
-    margin-top: calc(var(--u) * 24);
   }
   .sc-row--invite {
     max-width: calc(var(--u) * 304);
@@ -805,18 +801,23 @@
     display: block;
     width: 100%;
     height: 100%;
-    background: url("/swan/river.webp") center / 100% 100% no-repeat;
+    background: url("/swan/river-floral.webp") center / 100% 100% no-repeat;
   }
 
   /* Chữ nằm ở khoảng trời trống giữa tranh (≈ 13–40% chiều cao) */
   .si-copy {
     position: absolute;
     inset-inline: calc(var(--a) * 28);
-    top: 13%;
+    top: 9.5%;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+  .si-mono {
+    width: calc(var(--a) * 40);
+    height: auto;
+    margin-bottom: calc(var(--a) * 14);
   }
   .si-eyebrow {
     max-width: calc(var(--a) * 300);
@@ -838,7 +839,7 @@
   }
 
   .si-btn {
-    margin-top: calc(var(--a) * 30);
+    margin-top: calc(var(--a) * 24);
     padding: calc(var(--a) * 13) calc(var(--a) * 34);
     border: 1px solid rgba(181, 154, 92, 0.7);
     border-radius: 999px;
@@ -875,25 +876,19 @@
     animation: si-copy-out 0.8s var(--ease-soft) both;
   }
 
-  /* ══ ĐI XUYÊN QUA TRÁI TIM ══
-     Lớp mặt nạ thứ nhất phủ kín màn chào, lớp thứ hai là một trái tim; ghép
-     bằng exclude/xor thì trái tim thành LỖ thủng. Lỗ nở ra từ đúng khoảng
-     trống giữa hai chiếc cổ (--hx/--hy do SwanIntro đo) tới khi to hơn cả màn
-     hình, hero lộ ra phía sau. Cùng lúc tranh phóng nhẹ quanh trái tim, như
-     camera lao vào đó. */
+  /* ══ TAN RA TỪ TRÁI TIM ══
+     Không cắt lỗ sắc cạnh: một quầng trong suốt viền rất mềm (38vmax) loang
+     ra từ đúng chỗ hai chú chạm đầu (--hx/--hy do SwanIntro đo), như ánh
+     sáng lan trên mặt nước. Tranh trôi nhẹ về phía trái tim và nhoè dần.
+     Mờ dần ở cuối là lưới an toàn cho trình duyệt không có mask/@property. */
   .si--reveal {
-    --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 90C20 68 2 50 2 30 2 14 14 3 28 3c10 0 18 6 22 15C54 9 62 3 72 3c14 0 26 11 26 27 0 20-18 38-48 60Z'/%3E%3C/svg%3E");
-    -webkit-mask-image: linear-gradient(#000 0 0), var(--heart);
-    mask-image: linear-gradient(#000 0 0), var(--heart);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    -webkit-mask-image: radial-gradient(circle at var(--hx) var(--hy), transparent var(--si-r), #000 calc(var(--si-r) + 38vmax));
+    mask-image: radial-gradient(circle at var(--hx) var(--hy), transparent var(--si-r), #000 calc(var(--si-r) + 38vmax));
     pointer-events: none;
-    animation: si-heart-open 1.7s cubic-bezier(0.6, 0, 0.35, 1) both;
+    animation: si-dissolve 2.6s cubic-bezier(0.42, 0, 0.2, 1) both;
   }
   .si--reveal .si-art {
-    animation: si-zoom 1.7s cubic-bezier(0.5, 0, 0.3, 1) both;
+    animation: si-drift 2.6s cubic-bezier(0.3, 0.1, 0.25, 1) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1309,42 +1304,31 @@
   }
   .ty-box {
     position: relative;
-    width: calc(var(--u) * 180);
-    margin-block: calc(var(--u) * 6) calc(var(--u) * 6);
+    width: calc(var(--u) * 206);
+    margin-block: calc(var(--u) * 2) calc(var(--u) * 2);
   }
-  .ty-box-art {
-    display: block;
+  /* Khung vuông của hộp nhạc; canvas 3D đặt đúng vị trí bộ Waltz chỉ định */
+  .ty-stage {
+    position: relative;
     width: 100%;
-    height: auto;
-  }
-  /* Vị trí đo từ ảnh gốc, do scripts/build-music-box.py in ra. Đĩa là ảnh tròn
-     nhìn từ trên xuống, bóp dẹt 0.356 cho đúng phối cảnh mặt hộp. */
-  .ty-record {
-    position: absolute;
-    left: 16.95%;
-    top: 39.62%;
-    width: 59.27%;
     aspect-ratio: 1;
-    transform: scaleY(0.3563);
   }
-  .ty-record img {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .ty-dancers {
-    position: absolute;
-    left: 26.18%;
-    top: 17.08%;
-    width: 35.49%;
-    perspective: calc(var(--u) * 700);
-    perspective-origin: 55% 60%;
-  }
-  .ty-dancers img {
+  .ty-stage-art {
     display: block;
     width: 100%;
     height: auto;
-    transform-origin: 55% 50%;
+  }
+  .ty-couple {
+    position: absolute;
+    left: 25.111%;
+    top: 13.556%;
+    width: 40.889%;
+    height: 60.667%;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-soft);
+  }
+  .ty-couple.is-live {
+    opacity: 1;
   }
 
   /* ─────────── 11. HERO ─────────── */
@@ -1585,14 +1569,6 @@
     animation: tv-boat-bob 4.6s ease-in-out infinite alternate;
   }
 
-  /* Hộp nhạc: đĩa than và cặp đôi quay cùng một nhịp, cùng chiều */
-  .ty-record img {
-    animation: ty-record-spin 10s linear infinite;
-  }
-  .ty-dancers img {
-    animation: ty-dancers-turn 10s linear -2.5s infinite;
-  }
-
   /* Cánh đập: hai tấm thay nhau, lệch nhau đúng nửa nhịp */
   .sc-bird-up,
   .sc-bird-down {
@@ -1660,18 +1636,6 @@
 @keyframes tv-boat-bob {
   from { translate: 0 0; rotate: -0.7deg; }
   to { translate: 0 calc(var(--u) * 2.5); rotate: 0.7deg; }
-}
-@keyframes ty-record-spin {
-  to { rotate: -360deg; }
-}
-@keyframes ty-dancers-turn {
-  /* Bỏ qua 75°–105°: tấm hình phẳng mà quay đúng cạnh thì biến mất hẳn. Ở hai
-     góc này nó hẹp bằng nhau nên bước nhảy gần như không thấy. */
-  0% { transform: rotateY(-75deg); }
-  49.99% { transform: rotateY(75deg); }
-  50% { transform: rotateY(105deg); }
-  99.99% { transform: rotateY(255deg); }
-  100% { transform: rotateY(285deg); }
 }
 @keyframes sc-plane-in {
   from { opacity: 0; translate: 0 7%; scale: 1.04; }
@@ -1755,30 +1719,19 @@
   from { opacity: 1; translate: 0 0; filter: blur(0); }
   to { opacity: 0; translate: 0 -10px; filter: blur(6px); }
 }
-/* Trái tim 100 × 92: kích thước S thì đặt ở (hx - S/2, hy - 0.46S) để tâm
-   tim luôn nằm đúng chỗ hai chiếc cổ. 0 → 420vmax là đủ để lỗ phủ hết mọi
-   góc màn hình, kể cả khi trái tim nằm lệch dưới. Mờ dần ở cuối làm lưới an
-   toàn cho trình duyệt không hỗ trợ mask: màn chào vẫn tan đi. */
-@keyframes si-heart-open {
-  0% {
-    -webkit-mask-size: 100% 100%, 0 0;
-    mask-size: 100% 100%, 0 0;
-    -webkit-mask-position: 0 0, var(--hx) var(--hy);
-    mask-position: 0 0, var(--hx) var(--hy);
-    opacity: 1;
-  }
-  85% { opacity: 1; }
-  100% {
-    -webkit-mask-size: 100% 100%, 420vmax 386.4vmax;
-    mask-size: 100% 100%, 420vmax 386.4vmax;
-    -webkit-mask-position: 0 0, calc(var(--hx) - 210vmax) calc(var(--hy) - 193.2vmax);
-    mask-position: 0 0, calc(var(--hx) - 210vmax) calc(var(--hy) - 193.2vmax);
-    opacity: 0;
-  }
+@property --si-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
-@keyframes si-zoom {
-  from { scale: 1; }
-  to { scale: 1.7; }
+@keyframes si-dissolve {
+  0% { --si-r: -38vmax; opacity: 1; }
+  70% { opacity: 1; }
+  100% { --si-r: 110vmax; opacity: 0; }
+}
+@keyframes si-drift {
+  from { scale: 1; filter: blur(0); }
+  to { scale: 1.08; filter: blur(2px); }
 }
 @keyframes si-fade {
   from { opacity: 1; }

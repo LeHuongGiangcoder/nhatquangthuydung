@@ -183,10 +183,6 @@ const COMO = {
   "como-ribbon": { src: "/como/silk-ribbon.webp", w: 997, h: 201 },
   "como-piano": { src: "/como/piano.webp", w: 560, h: 776 },
   "como-boat": { src: "/como/boat.webp", w: 1000, h: 278 },
-  /* Hộp nhạc tách ba lớp để xoay được — dựng bằng scripts/build-music-box.py */
-  "music-box-base": { src: "/como/music-box-base.webp", w: 900, h: 977 },
-  "music-box-record": { src: "/como/music-box-record.webp", w: 640, h: 640 },
-  "music-box-couple": { src: "/como/music-box-couple.webp", w: 480, h: 780 },
 } as const;
 
 export const ART = { ...LAYERS, ...ELEMENTS, ...COMO };
