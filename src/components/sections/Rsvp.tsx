@@ -36,7 +36,7 @@ export function Rsvp({ party = PARTIES.main }: RsvpProps = {}) {
     const withCompanions = isComing && count > 1;
 
     if (isComing && (!Number.isInteger(count) || count < 1 || count > MAX_PARTY_SIZE)) {
-      setError(`Số người tham dự nhập từ 1 đến ${MAX_PARTY_SIZE} giúp chúng mình nhé.`);
+      setError(`Xin quý khách nhập số người tham dự từ 1 đến ${MAX_PARTY_SIZE}.`);
       return;
     }
 
@@ -70,7 +70,7 @@ export function Rsvp({ party = PARTIES.main }: RsvpProps = {}) {
       setSent(true);
     } catch {
       setError(
-        "Chưa gửi được phản hồi, bạn thử lại giúp chúng mình nhé. Nếu vẫn không được, hãy nhắn trực tiếp cho cô dâu chú rể.",
+        "Chưa gửi được phản hồi, quý khách vui lòng thử lại. Nếu vẫn không được, xin nhắn trực tiếp cho cô dâu chú rể.",
       );
     } finally {
       setSending(false);
@@ -101,8 +101,8 @@ export function Rsvp({ party = PARTIES.main }: RsvpProps = {}) {
           <Reveal key="sent" className="paper-panel center stack">
             <h3 className="display-3">Đã nhận được rồi!</h3>
             <p className="body-text">
-              Cảm ơn bạn đã dành thời gian phản hồi. Chúng mình mong sớm được
-              gặp bạn trong ngày trọng đại.
+              Cảm ơn quý khách đã dành thời gian phản hồi. Chúng tôi mong sớm
+              được gặp quý khách trong ngày trọng đại.
             </p>
             <div className="btn-row">
               <button
@@ -135,7 +135,7 @@ export function Rsvp({ party = PARTIES.main }: RsvpProps = {}) {
               </div>
 
               <div className="field">
-                <span className="field-label">Bạn sẽ tham dự chứ?</span>
+                <span className="field-label">Quý khách sẽ tham dự chứ?</span>
                 <div className="choice-group">
                   <button
                     type="button"

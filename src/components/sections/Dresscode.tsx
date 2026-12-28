@@ -4,8 +4,8 @@ import { Reveal } from "@/components/Reveal";
 import { DRESSCODE } from "@/lib/content";
 
 /**
- * Dresscode — bảng màu đặt thẳng trên tấm rèm trắng trong vòm lễ đường. Chỉ có
- * đĩa màu; tên màu giữ trong `aria-label` cho trình đọc màn hình.
+ * Dresscode — sáu gam màu trung tính đặt thẳng trên tấm rèm trắng trong vòm lễ
+ * đường, tên màu nằm ngay dưới mỗi đĩa.
  */
 export function Dresscode() {
   return (
@@ -18,14 +18,15 @@ export function Dresscode() {
 
       <Reveal delay={1} className="dress-note">
         <p className="body-text text-balance">{DRESSCODE.note}</p>
-        <p className="quote text-balance">{DRESSCODE.avoid}</p>
+        {DRESSCODE.avoid ? <p className="quote text-balance">{DRESSCODE.avoid}</p> : null}
       </Reveal>
 
       <Reveal delay={2}>
         <ul className="swatch-grid" aria-label="Bảng màu trang phục">
           {DRESSCODE.palette.map((c) => (
-            <li key={c.name} className="swatch" aria-label={c.name}>
+            <li key={c.name} className="swatch">
               <span className="swatch-dot" style={{ backgroundColor: c.hex }} />
+              <span className="swatch-name">{c.name}</span>
             </li>
           ))}
         </ul>

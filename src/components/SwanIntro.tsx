@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Amp } from "@/components/Amp";
 import Image from "next/image";
-import { COUPLE, MONOGRAM } from "@/lib/content";
+import { COUPLE, INTRO, MONOGRAM } from "@/lib/content";
 import { ART_H, ART_W, HEART, mountSwanRiver, type SwanRiver } from "@/lib/swanRiver";
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -132,7 +132,7 @@ export function SwanIntro({ onReveal }: { onReveal: () => void }) {
             sizes="64px"
             className="si-mono"
           />
-          <p className="eyebrow si-eyebrow">Chào mừng đến đám cưới của</p>
+          <p className="eyebrow si-eyebrow">{INTRO.eyebrow}</p>
           <p className="display-1 si-name">{COUPLE.groom}</p>
           <Amp />
           <p className="display-1 si-name">{COUPLE.bride}</p>

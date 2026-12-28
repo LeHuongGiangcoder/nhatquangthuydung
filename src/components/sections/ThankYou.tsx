@@ -1,6 +1,7 @@
 import { Divider } from "@/components/Divider";
 import { Ornament, Pane } from "@/components/Pane";
 import { Reveal } from "@/components/Reveal";
+import { THANKS } from "@/lib/content";
 import { MusicBox3D } from "@/components/MusicBox3D";
 
 /** Vị trí các đốm lấp lánh quanh hộp nhạc, tính theo khung .ty-box. */
@@ -22,7 +23,7 @@ export function ThankYou() {
     >
       <Reveal className="section-head">
         <p className="eyebrow">Thay lời kết</p>
-        <h2 className="display-2">Cảm ơn bạn</h2>
+        <h2 className="display-2">{THANKS.title}</h2>
         <Divider />
       </Reveal>
 
@@ -39,10 +40,7 @@ export function ThankYou() {
       </Reveal>
 
       <Reveal delay={2}>
-        <p className="body-text center text-balance">
-          Sự hiện diện của bạn là món quà ý nghĩa nhất với chúng mình. Cảm ơn
-          vì đã đồng hành và chúc phúc cho chặng đường phía trước.
-        </p>
+        <p className="body-text center text-balance">{THANKS.body}</p>
       </Reveal>
     </Pane>
   );

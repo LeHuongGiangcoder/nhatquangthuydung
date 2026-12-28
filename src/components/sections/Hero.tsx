@@ -12,6 +12,11 @@ import { COUPLE, HERO } from "@/lib/content";
 type HeroProps = {
   /** Tên khách lấy từ link riêng; bỏ trống thì dùng lời chào chung. */
   guestName?: string;
+  /**
+   * Khung xem trước của trang chỉnh sửa: bỏ màn chào thiên nga (nó phủ kín
+   * khung) và không tự bật nhạc khi cặp đôi bấm vào khung.
+   */
+  preview?: boolean;
 };
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -58,14 +63,14 @@ const NOTE_PATH = {
 
 // Mặc định `{}` để Hero vẫn gọi được không tham số — route /preview/[id] gom
 // các section vào một map `() => ReactNode`, thiếu nó là build TS đứt.
-export function Hero({ guestName }: HeroProps = {}) {
+export function Hero({ guestName, preview = false }: HeroProps = {}) {
   const [playing, setPlaying] = useState(false);
   /**
    * Hero dựng lên (vườn, rèm, đèn, chữ) chỉ khi màn chào thiên nga mở ra.
    * Trước đó mọi animation của hero bị dừng ở khung đầu (.sc--idle) — nếu cho
    * chạy luôn thì nó diễn xong khuất sau màn chào, khách không thấy gì.
    */
-  const [live, setLive] = useState(false);
+  const [live, setLive] = useState(preview);
   const reveal = useCallback(() => setLive(true), []);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -98,6 +103,7 @@ export function Hero({ guestName }: HeroProps = {}) {
    * tắt thì không bật lại.
    */
   useEffect(() => {
+    if (preview) return;
     const events = ["pointerup", "touchend", "keydown"] as const;
     const start = (event: Event) => {
       events.forEach((e) => window.removeEventListener(e, start));
@@ -108,11 +114,11 @@ export function Hero({ guestName }: HeroProps = {}) {
     };
     events.forEach((e) => window.addEventListener(e, start, { passive: true }));
     return () => events.forEach((e) => window.removeEventListener(e, start));
-  }, [play]);
+  }, [play, preview]);
 
   return (
     <section id="hero" className={`pane sc${live ? "" : " sc--idle"}`}>
-      <SwanIntro onReveal={reveal} />
+      {preview ? null : <SwanIntro onReveal={reveal} />}
       {/* preload="none": file nhạc 4MB mà tải ngay lúc vào trang thì trên mạng
           di động nó giành băng thông với bundle JS. Chỉ nạp khi thật sự phát. */}
       <audio

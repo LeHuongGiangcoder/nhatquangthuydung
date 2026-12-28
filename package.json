@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/pull-content.mjs && node scripts/edit-manifest.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/check-editable.mjs && node scripts/pull-content.mjs && node scripts/edit-manifest.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "content": "node scripts/pull-content.mjs"
   },
   "dependencies": {
     "next": "16.3.5",

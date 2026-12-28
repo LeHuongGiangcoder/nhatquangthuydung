@@ -1,4 +1,11 @@
-/** Toàn bộ nội dung hardcode — sửa ở đây là đổi cả site. */
+/**
+ * Toàn bộ nội dung của thiệp — sửa ở đây là đổi cả site.
+ *
+ * Component import qua `@/lib/content`, tsconfig trỏ đường đó vào ./live.ts:
+ * nội dung này cộng phần cặp đôi tự sửa ở edit.gloweb.site. Chỗ nào cặp đôi
+ * được sửa thì khai trong ./editable.ts. File chỉ chứa dữ liệu (scripts nạp
+ * thẳng nó), import thì chỉ `import type`.
+ */
 
 /**
  * Domain thật của thiệp. Dùng cho thẻ xem trước khi chia sẻ (Open Graph) —
@@ -19,11 +26,16 @@ export const COUPLE = {
 /** Monogram QD (bản nền trong, cắt sát từ monogram.png) — dùng ở intro, hero và thank you. */
 export const MONOGRAM = { src: "/monogram-clear.png", w: 555, h: 566 };
 
+/** Màn chào đôi thiên nga. */
+export const INTRO = {
+  eyebrow: "Chào mừng đến đám cưới của",
+};
+
 /** Dòng chào ở hero. `guest` là tên mặc định khi thiệp mở không kèm link riêng. */
 export const HERO = {
   greeting: "Kính gửi",
   guest: "Quý khách",
-  invite: "Chúng mình trân trọng kính mời bạn đến chung vui trong ngày cưới",
+  invite: "Chúng tôi trân trọng kính mời quý khách đến chung vui trong ngày cưới",
 };
 
 /**
@@ -76,25 +88,30 @@ export const AGENDA = [
   { time: "18:30", title: "Toasting Ceremony", desc: "Nghi lễ" },
   { time: "19:00", title: "Dinner", desc: "Khai tiệc" },
   { time: "20:00", title: "Party", desc: "Đêm nhạc" },
-] as const;
-
-/** Nghệ sĩ khách mời. Ảnh cắt từ design/singer-cutout.png (nền trong). */
-export const ARTISTS = [
-  { name: "Lê Hiếu", src: "/assets/singer-le-hieu.webp", w: 419, h: 900 },
-  { name: "Quốc Thiên", src: "/assets/singer-quoc-thien.webp", w: 512, h: 900 },
 ];
 
+/** Đêm nhạc. Giờ và tên mốc lấy từ mục cuối của AGENDA. */
+export const MUSIC = {
+  eyebrow: "Đêm nhạc",
+  title: "Giai điệu hạnh phúc",
+  body: "Chúng tôi trân trọng mời quý khách cùng hòa mình vào không gian âm nhạc đầy cảm xúc, để mỗi giai điệu góp thêm một sắc màu cho ngày hạnh phúc của chúng tôi.",
+};
+
 export const DRESSCODE = {
-  note: "Kính mong quý khách lựa chọn trang phục theo những gam màu dưới đây để cùng chúng mình hoàn thiện khung hình ngày trọng đại.",
-  avoid: "Xin phép hạn chế tông trắng tinh và đen tuyền.",
+  note: "Kính mong quý khách lựa chọn trang phục theo gam màu trung tính để cùng chúng tôi hoàn thiện khung hình ngày trọng đại. Dưới đây là các gam màu tham khảo.",
+  avoid: "Xin phép hạn chế gam màu trắng tinh và đen tuyền.",
   palette: [
-    { name: "Nâu đậm", hex: "#663300" },
-    { name: "Nâu sữa", hex: "#bf9a6a" },
-    { name: "Vàng be", hex: "#ebdcb6" },
-    { name: "Trắng ngà", hex: "#f7f3ea" },
-    { name: "Xanh lá nhạt", hex: "#9db08b" },
-    { name: "Xanh bạc hà", hex: "#d4ede1" },
-    { name: "Hồng phấn", hex: "#f2d4d7" },
-    { name: "Hồng đào", hex: "#e8bac1" },
+    { name: "Sand Beige", hex: "#D8C3A5" },
+    { name: "Champagne", hex: "#C8AD8A" },
+    { name: "Warm Taupe", hex: "#B5A18B" },
+    { name: "Mushroom", hex: "#A58F7A" },
+    { name: "Sage Green", hex: "#A6A88F" },
+    { name: "Muted Olive", hex: "#777B68" },
   ],
+};
+
+/** Lời kết. */
+export const THANKS = {
+  title: "Cảm ơn quý khách",
+  body: "Sự hiện diện của quý khách là món quà ý nghĩa nhất với chúng tôi. Cảm ơn vì đã đồng hành và chúc phúc cho chặng đường phía trước.",
 };
