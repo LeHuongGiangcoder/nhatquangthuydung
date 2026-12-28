@@ -1330,10 +1330,11 @@
     pointer-events: none;
   }
 
-  /* Nhóm rèm + vòm hoa — rộng bằng CỘT TRANG (màn hình trên điện thoại, 40rem
+  /* Nhóm hoa rủ + rèm — rộng bằng CỘT TRANG (màn hình trên điện thoại, 40rem
      trên máy bàn) chứ không bằng sân khấu, xem chú thích trong Hero.tsx. Cao
-     bằng sân khấu nên toạ độ dọc giữ nguyên. Để 100vw thì trên máy bàn rèm to
-     gấp đôi cột trang và bị .sc xén mất gần hết. */
+     bằng sân khấu nên toạ độ dọc giữ nguyên. Chặn thêm ở 1.2 lần sân khấu: rèm
+     và hoa rủ tính kích thước theo bề ngang nhóm này, để rộng bằng cả cột trang
+     máy bàn (640px) thì vạt rèm trùm xuống tận monogram và nuốt mất đèn chùm. */
   .sc-frame {
     position: absolute;
     left: 50%;
@@ -1343,7 +1344,7 @@
        còn cả nhóm thì lấy z-index của chính nó. Để `auto` (=0) là toàn bộ
        rèm và đèn chìm xuống dưới .sc-garden (z-1). */
     z-index: 3;
-    width: min(100vw, 40rem);
+    width: min(100vw, 40rem, calc(var(--stage-w) * 1.2));
     height: 100%;
     translate: -50% 0;
   }
@@ -1368,8 +1369,7 @@
        1  khu vườn (cây xa → lâu đài → sân vườn → bồ câu)
        2  tiền cảnh (hai bụi hoa, cặp đôi) — neo đáy section
        3  .sc-frame — bên trong lại chia tiếp:
-            3  rèm
-            4  vòm hoa đỉnh — che chỗ rèm móc vào thanh treo
+            3  giàn hoa rủ → rèm (rèm đè lên hoa)
        3  .sc-lamp — quầng nến → đèn chùm, đứng sau .sc-frame trong DOM
      Trong cùng một bậc thì thứ tự trong DOM quyết định. */
   /* Khu vườn nằm thấp trong khung, chừa khoảng trời phía trên cho đèn chùm
@@ -1384,14 +1384,15 @@
   .sc-fg {
     z-index: 2;
   }
+  .sc-wisteria,
   .sc-glow,
   .sc-curtain,
   .sc-chandelier {
     z-index: 3;
   }
-  .sc-bloom--tl,
-  .sc-bloom--tr {
-    z-index: 4;
+  /* Giàn hoa rủ treo từ thanh rèm, gốc lắc ở mép trên */
+  .sc-wisteria {
+    transform-origin: 50% 0%;
   }
   .sc-curtain {
     filter: drop-shadow(0 6px 12px rgba(84, 78, 48, 0.12));
@@ -1402,13 +1403,13 @@
   }
 
   /* Quầng sáng ấm quanh năm ngọn nến của đèn chùm. Nằm SAU đèn: đặt trước
-     thì phủ một lớp vàng đục lên pha lê. Toạ độ ăn theo đèn (22% bề ngang,
-     tâm 50%, đỉnh 3.5% khung) — dải nến ở khoảng 55% chiều cao ảnh đèn. */
+     thì phủ một lớp vàng đục lên pha lê. Toạ độ ăn theo đèn (32% bề ngang,
+     tâm 50%, đỉnh -2% khung) — dải nến ở khoảng 55% chiều cao ảnh đèn. */
   .sc-glow {
     position: absolute;
     left: 50%;
-    top: calc(var(--stage-w) * 0.25);
-    width: calc(var(--stage-w) * 0.56);
+    top: calc(var(--stage-w) * 0.215);
+    width: calc(var(--stage-w) * 0.78);
     aspect-ratio: 1.5;
     translate: -50% -50%;
     border-radius: 50%;
@@ -1441,23 +1442,6 @@
     pointer-events: none;
   }
 
-  /* Gốc nở của từng bó hoa đặt đúng chỗ nó "mọc ra". Vòm hoa đỉnh nở to
-     (1.2) và dạt ra góc của nó để chừa khoảng giữa cho đèn và khối chữ. */
-  .sc-bloom--tl {
-    transform-origin: top left;
-    --bloom-tilt: -6deg;
-    --canopy-x: -1;
-  }
-  .sc-bloom--tr {
-    transform-origin: top right;
-    --bloom-tilt: 6deg;
-    --canopy-x: 1;
-  }
-  .sc-bloom--tl,
-  .sc-bloom--tr {
-    translate: calc(var(--canopy-x) * 10%) 4%;
-    scale: 1.2;
-  }
   .sc-fg {
     transform-origin: bottom center;
   }
@@ -1819,18 +1803,7 @@
     }
   }
 
-  /* ══ HOA NỞ ══
-     Mọi bó hoa dùng chung một chuỗi: bung ra từ gốc của nó (transform-origin
-     đặt ở chỗ bó hoa "mọc"), vượt qua cỡ thật một nhịp rồi lắc lư mãi.
-     --bloom-delay / --bloom-sway cho từng bó lệch nhịp nhau. */
-  .sc-bloom {
-    animation:
-      bloom-open 1.65s cubic-bezier(0.2, 0.9, 0.3, 1) var(--bloom-delay, 0.5s) both,
-      bloom-sway calc(var(--bloom-sway, 7s) * 2) ease-in-out
-        calc(var(--bloom-delay, 0.5s) + 1.65s) infinite;
-  }
-
-  /* ══ HERO DỰNG LÊN ══ khu vườn → rèm buông → đèn thả xuống → hoa nở */
+  /* ══ HERO DỰNG LÊN ══ khu vườn → hoa rủ buông → rèm buông → đèn thả xuống */
   .sc-stage {
     animation: sc-stage-in 1.6s var(--ease-soft) both;
   }
@@ -1870,16 +1843,13 @@
       sc-glow-flicker 3.8s ease-in-out 3.1s infinite;
   }
 
-  /* Vòm hoa đỉnh nở ra rồi lắc lư. Dùng chuỗi riêng chứ không dùng
-     bloom-open: bloom-open kết thúc ở scale 1, mà vòm hoa phải đứng ở 1.2. */
-  .sc-bloom--tl,
-  .sc-bloom--tr {
+  /* Giàn hoa rủ buông dần từ trên xuống (mở clip từ mép trên), rồi đung đưa
+     rất khẽ quanh thanh treo như có gió lùa qua. */
+  .sc-wisteria {
     animation:
-      sc-canopy-in 1.65s cubic-bezier(0.2, 0.9, 0.3, 1) var(--bloom-delay) both,
-      canopy-sway var(--bloom-sway) ease-in-out calc(var(--bloom-delay) + 1.65s) infinite;
+      sc-wisteria-in 2.2s cubic-bezier(0.3, 0.6, 0.3, 1) 0.2s both,
+      sc-wisteria-sway 10s ease-in-out 2.4s infinite alternate;
   }
-  .sc-bloom--tl { --bloom-delay: 1s; --bloom-sway: 13s; }
-  .sc-bloom--tr { --bloom-delay: 1.15s; --bloom-sway: 16.4s; }
 
   /* Bồ câu hiện cùng khu vườn rồi lượn tại chỗ. Hai animation cùng động vào
      `translate`: cái sau thắng khi nó bắt đầu chạy, và vì nó dao động quanh
@@ -2104,39 +2074,6 @@
   100% { opacity: 1; translate: 0 0; scale: 1; }
 }
 
-/* Lắc lư phải ĐI QUA trạng thái nghỉ ở mốc 0%/100%, không phải bắt đầu ở một
-   đầu biên: animation sau trong danh sách thắng ngay giây nó khởi động, nên
-   nếu 0% là `rotate: -2.6deg` thì bó hoa vừa nở xong đang ở 0deg sẽ bị giật
-   một nhịp sang -2.6deg. Vì thế dùng chu kỳ trọn vẹn (không `alternate`) với
-   hai đầu biên nằm ở 25% và 75%. */
-@keyframes bloom-sway {
-  0%, 100% { rotate: 0deg; scale: 1; }
-  25% { rotate: -2.6deg; scale: 1.01; }
-  75% { rotate: 2.6deg; scale: 1.03; }
-}
-
-/* Cùng lý do, nhưng vòm hoa đỉnh còn phải GIỮ chỗ của nó (dạt ra góc, to lên
-   1.2). bloom-sway đặt `scale: 1` nên nếu dùng
-   chung thì đúng lúc nó khởi động vòm hoa sẽ thụt từ 1.2 về 1 — đó là cú giật
-   rõ nhất. Mỗi mốc ở đây vì thế lặp lại nguyên translate/scale của settle. */
-@keyframes canopy-sway {
-  0%, 100% {
-    translate: calc(var(--canopy-x, 0) * 10%) 4%;
-    scale: 1.2;
-    rotate: 0deg;
-  }
-  25% {
-    translate: calc(var(--canopy-x, 0) * 10%) 4%;
-    scale: 1.21;
-    rotate: -2deg;
-  }
-  75% {
-    translate: calc(var(--canopy-x, 0) * 10%) 4%;
-    scale: 1.23;
-    rotate: 2deg;
-  }
-}
-
 @keyframes sc-stage-in {
   from { opacity: 0; scale: 1.05; }
   to { opacity: 1; scale: 1; }
@@ -2182,21 +2119,15 @@
   86% { opacity: 0.88; }
 }
 
-/* Vòm hoa đỉnh nở ra từ góc, tới đúng chỗ đứng của nó (dạt ra góc, 1.2) */
-@keyframes sc-canopy-in {
-  0% {
-    opacity: 0;
-    translate: calc(var(--canopy-x, 0) * 10%) 4%;
-    scale: 0.55;
-    rotate: var(--bloom-tilt, -6deg);
-  }
-  45% { opacity: 1; }
-  100% {
-    opacity: 1;
-    translate: calc(var(--canopy-x, 0) * 10%) 4%;
-    scale: 1.2;
-    rotate: 0deg;
-  }
+/* Hoa rủ buông xuống từ thanh treo */
+@keyframes sc-wisteria-in {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  25% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes sc-wisteria-sway {
+  from { rotate: -0.6deg; }
+  to { rotate: 0.6deg; }
 }
 
 /* Tiền cảnh dựng lên từ mép dưới khi camera tới đủ gần */

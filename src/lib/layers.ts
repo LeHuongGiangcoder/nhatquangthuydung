@@ -103,6 +103,8 @@ export const ELEMENTS = {
   "arch-flowers-top-right": { src: "/assets/arch-flowers-top-right.webp", w: 471, h: 544 },
   "arch-flowers-base-left": { src: "/assets/arch-flowers-base-left.webp", w: 351, h: 354 },
   "arch-flowers-base-right": { src: "/assets/arch-flowers-base-right.webp", w: 345, h: 357 },
+  /* Giàn hoa rủ (tử đằng trắng) treo dưới lớp rèm ở hero */
+  "hero-wisteria": { src: "/assets/hero-wisteria.webp", w: 600, h: 463 },
 
 
   /* Vườn lễ cưới — dựng bằng scripts/build-ceremony-layers.mjs từ

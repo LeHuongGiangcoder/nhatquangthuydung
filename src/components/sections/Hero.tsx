@@ -47,22 +47,24 @@ const GARDEN: Layer[] = [
 ];
 
 /**
- * Rèm — treo hai bên khoảng trời phía trên lâu đài.
+ * Rèm — vắt từ thanh treo xuống, hai tấm khép SÁT VÀO NHAU: núm treo của hai
+ * tấm gặp nhau ngay giữa, phía sau đèn chùm. Phần buông thẳng của ảnh rèm chỉ
+ * chiếm 10–45% bề ngang ảnh nên vải rơi xuống gần mép, chừa cột chữ ở giữa.
  *
- * Rèm vắt từ góc trên xuống rồi buông dọc mép màn hình. Phần buông thẳng của
- * ảnh rèm chỉ chiếm 10–45% bề ngang ảnh, nên đẩy ảnh ra ngoài mép một quãng
- * thì vải chỉ còn ló một dải ở rìa, không lấn vào cột chữ của thiệp.
+ * Giàn hoa rủ đứng TRƯỚC rèm trong mảng này nên nằm DƯỚI rèm: hoa treo phía
+ * sau, rèm vén ra trước nó.
  */
 const HANGINGS: Layer[] = [
+  { id: "hero-wisteria", cls: "sc-wisteria", style: { width: "108%", left: "-4%", top: "-2%" } },
   {
     id: "arch-curtain-left",
     cls: "sc-curtain sc-curtain--l",
-    style: { width: "62%", left: "-19%", top: "1%" },
+    style: { width: "66%", left: "-12%", top: "-1%" },
   },
   {
     id: "arch-curtain-right",
     cls: "sc-curtain sc-curtain--r",
-    style: { width: "62%", right: "-19%", top: "1%" },
+    style: { width: "66%", right: "-12%", top: "-1%" },
   },
 ];
 
@@ -72,16 +74,7 @@ const HANGINGS: Layer[] = [
  * lên tên cô dâu chú rể.
  */
 const LAMP: Layer[] = [
-  { id: "arch-chandelier", cls: "sc-chandelier", style: { width: "22%", left: "39%", top: "3.5%" } },
-];
-
-/**
- * Vòm hoa đỉnh — hai góc hoa trên cùng của hero, đè lên chỗ rèm móc vào thanh
- * treo nên không lộ cái núm treo rèm cụt lủn ở mép màn hình.
- */
-const CANOPY: Layer[] = [
-  { id: "arch-flowers-top-left", cls: "sc-bloom sc-bloom--tl", style: { width: "46%", left: "-8%", top: "-1%" } },
-  { id: "arch-flowers-top-right", cls: "sc-bloom sc-bloom--tr", style: { width: "46%", right: "-8%", top: "-1%" } },
+  { id: "arch-chandelier", cls: "sc-chandelier", style: { width: "32%", left: "34%", top: "-2%" } },
 ];
 
 /**
@@ -220,14 +213,12 @@ export function Hero({ guestName }: HeroProps = {}) {
             <Layers layers={DOVES} />
           </div>
 
-          {/* Rèm và vòm hoa nằm trong một nhóm RỘNG BẰNG CỘT TRANG, không bằng
+          {/* Hoa rủ và rèm nằm trong một nhóm RỘNG BẰNG CỘT TRANG, không bằng
               sân khấu. Sân khấu có tỉ lệ cố định 375x812 nên trên máy có tỉ lệ
               rộng hơn thế, nó hẹp hơn màn hình và hở ra hai dải giấy ở rìa.
-              Rèm và hai vòm hoa là phần viền nên bám theo mép để bịt kín chỗ
-              hở đó. */}
+              Rèm là phần viền nên bám theo mép để bịt kín chỗ hở đó. */}
           <div className="sc-frame">
             <Layers layers={HANGINGS} />
-            <Layers layers={CANOPY} />
           </div>
 
           <div className="sc-lamp">
