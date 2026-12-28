@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Amp } from "@/components/Cross";
 import { Reveal } from "@/components/Reveal";
+import { SwanIntro } from "@/components/SwanIntro";
 import { ART, type ArtId } from "@/lib/layers";
 import { COUPLE, HERO, MONOGRAM } from "@/lib/content";
 
@@ -20,12 +21,12 @@ type Layer = {
 };
 
 /* ───────────────────────────────────────────────────────────────────────────
-   HERO — KHÔNG CÒN MÀN CHÀO
+   HERO — VƯỜN LÂU ĐÀI, RÈM VÀ ĐÈN CHÙM
 
-   Trước đây khách phải bấm "Mở thiệp" để camera đi xuyên qua khung cổng. Giờ
-   thiệp mở thẳng vào hero: khu vườn lâu đài, rèm vén hai bên và đèn chùm treo
-   giữa khoảng trời phía trên khối chữ. Rèm và đèn là phần còn lại của khung
-   cổng cũ, giữ lại để hero có một "sân khấu" thay vì chỉ một tấm tranh.
+   Màn chào là đôi thiên nga (SwanIntro): bấm "Mở thiệp", hai chú bơi lại
+   thành trái tim và hero hiện ra qua lỗ trái tim đó. Hero là khu vườn lâu
+   đài, giàn hoa rủ, rèm khép hai bên và đèn chùm treo giữa khoảng trời phía
+   trên khối chữ.
 
    Mọi toạ độ tính theo .sc-stage — khung tỉ lệ cố định 375x812 — chứ không
    theo viewport. Neo theo viewport thì trên màn rộng cột phình ngang còn
@@ -148,6 +149,13 @@ function Layers({ layers, alt }: { layers: Layer[]; alt?: Record<string, string>
 // các section vào một map `() => ReactNode`, thiếu nó là build TS đứt.
 export function Hero({ guestName }: HeroProps = {}) {
   const [playing, setPlaying] = useState(false);
+  /**
+   * Hero dựng lên (vườn, rèm, đèn, chữ) chỉ khi màn chào thiên nga mở ra.
+   * Trước đó mọi animation của hero bị dừng ở khung đầu (.sc--idle) — nếu cho
+   * chạy luôn thì nó diễn xong khuất sau màn chào, khách không thấy gì.
+   */
+  const [live, setLive] = useState(false);
+  const reveal = useCallback(() => setLive(true), []);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const play = useCallback(() => {
@@ -192,7 +200,8 @@ export function Hero({ guestName }: HeroProps = {}) {
   }, [play]);
 
   return (
-    <section id="hero" className="sc">
+    <section id="hero" className={`sc${live ? "" : " sc--idle"}`}>
+      <SwanIntro onReveal={reveal} />
       {/* preload="none": file nhạc 4MB mà tải ngay lúc vào trang thì trên mạng
           di động nó giành băng thông với bundle JS. Chỉ nạp khi thật sự phát. */}
       <audio
@@ -291,7 +300,7 @@ export function Hero({ guestName }: HeroProps = {}) {
             không dùng thang rem chung của site: cảnh vườn co theo khung mà
             chữ giữ nguyên px thì trên máy thấp như SE chữ tràn xuống đè lên
             lâu đài. */}
-        <Reveal className="w-full">
+        <Reveal className="w-full" when={live}>
           <Image
             src={MONOGRAM.src}
             alt="Monogram Nhật Quang & Thùy Dung"
@@ -303,33 +312,33 @@ export function Hero({ guestName }: HeroProps = {}) {
           />
         </Reveal>
 
-        <Reveal delay={1} className="sc-row sc-row--guest">
+        <Reveal delay={1} className="sc-row sc-row--guest" when={live}>
           <p className="guest-line">
             {HERO.greeting}, {guestName?.trim() || HERO.guest}
           </p>
         </Reveal>
 
-        <Reveal delay={2} className="sc-row sc-row--invite">
+        <Reveal delay={2} className="sc-row sc-row--invite" when={live}>
           <p className="invite-line">{HERO.invite}</p>
         </Reveal>
 
-        <Reveal delay={3} className="sc-row sc-row--name">
+        <Reveal delay={3} className="sc-row sc-row--name" when={live}>
           <h1 className="display-1 display-1--shine">{COUPLE.groom}</h1>
         </Reveal>
 
-        <Reveal delay={3} className="sc-row sc-row--amp">
+        <Reveal delay={3} className="sc-row sc-row--amp" when={live}>
           <Amp />
         </Reveal>
 
-        <Reveal delay={3}>
+        <Reveal delay={3} when={live}>
           <p className="display-1 display-1--shine display-1--shine-late">{COUPLE.bride}</p>
         </Reveal>
 
-        <Reveal delay={4} className="sc-row sc-row--date">
+        <Reveal delay={4} className="sc-row sc-row--date" when={live}>
           <p className="date-text date-text--hero">{COUPLE.dateDisplay}</p>
         </Reveal>
 
-        <Reveal delay={5} className="sc-row sc-row--city">
+        <Reveal delay={5} className="sc-row sc-row--city" when={live}>
           <p className="eyebrow">{COUPLE.city}</p>
         </Reveal>
       </div>

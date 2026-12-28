@@ -1546,6 +1546,157 @@
     outline-offset: 3px;
   }
 
+  /* ─────────── 11a. INTRO — ĐÔI THIÊN NGA ─────────── */
+  /* Xem đầu SwanIntro.tsx. */
+
+  /* Khoá cuộn trang suốt màn chào */
+  body.intro-locked {
+    overflow: hidden;
+  }
+
+  /* Hero đứng chờ ở khung đầu của mọi animation cho tới khi màn chào mở.
+     `paused` + fill `both` giữ từng lớp ở trạng thái xuất phát (ẩn), nên lúc
+     bỏ class này ra cả chuỗi dựng hero chạy lại từ đúng đầu. Màn chào nằm
+     TRONG section hero nên phải loại nó ra, không thì chữ và lỗ trái tim
+     của chính màn chào cũng đứng im. */
+  .sc--idle,
+  .sc--idle *:not(.si, .si *) {
+    animation-play-state: paused !important;
+  }
+
+  .si {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: var(--color-cream);
+    background-image: url("/assets/background.webp");
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Tranh 9:16 đặt trọn trong màn hình (contain). 1a = 1px ở bản rộng 375. */
+  .si-art {
+    --si-w: min(100vw, calc(100svh * 0.5625));
+    --a: calc(var(--si-w) / 375);
+    position: relative;
+    width: var(--si-w);
+    aspect-ratio: 9 / 16;
+    transform-origin: 50% 68.33%;
+  }
+
+  /* Nền CSS là chính bức tranh: hiện ngay từ lúc HTML về, trước khi JS và ảnh
+     thiên nga kịp tải. */
+  .si-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: url("/swan/river.webp") center / 100% 100% no-repeat;
+  }
+
+  /* Chữ nằm ở khoảng trời trống giữa tranh (≈ 13–40% chiều cao) */
+  .si-copy {
+    position: absolute;
+    inset-inline: calc(var(--a) * 28);
+    top: 13%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .si-eyebrow {
+    max-width: calc(var(--a) * 300);
+    margin-bottom: calc(var(--a) * 16);
+    font-size: calc(var(--a) * 11);
+    letter-spacing: calc(var(--a) * 3);
+    line-height: 1.5;
+  }
+  .si-name {
+    font-size: calc(var(--a) * 34);
+    line-height: calc(var(--a) * 38);
+    color: var(--color-ink);
+  }
+  .si-copy .amp-mark {
+    margin-block: calc(var(--a) * 10);
+    font-size: calc(var(--a) * 20);
+    --amp-gap: calc(var(--a) * 12);
+    --amp-rule: calc(var(--a) * 34);
+  }
+
+  .si-btn {
+    margin-top: calc(var(--a) * 30);
+    padding: calc(var(--a) * 13) calc(var(--a) * 34);
+    border: 1px solid rgba(181, 154, 92, 0.7);
+    border-radius: 999px;
+    background: rgba(252, 250, 244, 0.55);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 26px -16px rgba(84, 78, 48, 0.55);
+    font-family: var(--font-body);
+    font-size: calc(var(--a) * 13);
+    font-weight: 600;
+    letter-spacing: calc(var(--a) * 4.2);
+    text-indent: calc(var(--a) * 4.2);
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--color-olive);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background 0.35s var(--ease-soft),
+      translate 0.35s var(--ease-soft);
+  }
+  .si-btn:hover {
+    background: rgba(252, 250, 244, 0.85);
+    translate: 0 -2px;
+  }
+  .si-btn:focus-visible {
+    outline: 2px solid rgba(84, 78, 48, 0.6);
+    outline-offset: 4px;
+  }
+
+  /* Bấm rồi thì chữ tan, nhường sân khấu cho hai chú thiên nga */
+  .si--swim .si-copy,
+  .si--reveal .si-copy {
+    pointer-events: none;
+    animation: si-copy-out 0.8s var(--ease-soft) both;
+  }
+
+  /* ══ ĐI XUYÊN QUA TRÁI TIM ══
+     Lớp mặt nạ thứ nhất phủ kín màn chào, lớp thứ hai là một trái tim; ghép
+     bằng exclude/xor thì trái tim thành LỖ thủng. Lỗ nở ra từ đúng khoảng
+     trống giữa hai chiếc cổ (--hx/--hy do SwanIntro đo) tới khi to hơn cả màn
+     hình, hero lộ ra phía sau. Cùng lúc tranh phóng nhẹ quanh trái tim, như
+     camera lao vào đó. */
+  .si--reveal {
+    --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 90C20 68 2 50 2 30 2 14 14 3 28 3c10 0 18 6 22 15C54 9 62 3 72 3c14 0 26 11 26 27 0 20-18 38-48 60Z'/%3E%3C/svg%3E");
+    -webkit-mask-image: linear-gradient(#000 0 0), var(--heart);
+    mask-image: linear-gradient(#000 0 0), var(--heart);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: si-heart-open 1.7s cubic-bezier(0.6, 0, 0.35, 1) both;
+  }
+  .si--reveal .si-art {
+    animation: si-zoom 1.7s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .si--reveal {
+      -webkit-mask-image: none;
+      mask-image: none;
+      animation: si-fade 0.6s ease both;
+    }
+    .si--reveal .si-art {
+      animation: none;
+    }
+  }
+
   /* ─────────── 11c. THỜI GIAN — VƯỜN LỄ CƯỚI ─────────── */
   .cer {
     isolation: isolate;
@@ -2195,3 +2346,37 @@
   52%, 100% { background-position: 0% 0; }
 }
 
+/* ── Intro thiên nga ── */
+@keyframes si-copy-out {
+  from { opacity: 1; translate: 0 0; filter: blur(0); }
+  to { opacity: 0; translate: 0 -10px; filter: blur(6px); }
+}
+/* Trái tim 100 × 92: kích thước S thì đặt ở (hx - S/2, hy - 0.46S) để tâm
+   tim luôn nằm đúng chỗ hai chiếc cổ. 0 → 420vmax là đủ để lỗ phủ hết mọi
+   góc màn hình, kể cả khi trái tim nằm lệch dưới. Mờ dần ở cuối làm lưới an
+   toàn cho trình duyệt không hỗ trợ mask: màn chào vẫn tan đi. */
+@keyframes si-heart-open {
+  0% {
+    -webkit-mask-size: 100% 100%, 0 0;
+    mask-size: 100% 100%, 0 0;
+    -webkit-mask-position: 0 0, var(--hx) var(--hy);
+    mask-position: 0 0, var(--hx) var(--hy);
+    opacity: 1;
+  }
+  85% { opacity: 1; }
+  100% {
+    -webkit-mask-size: 100% 100%, 420vmax 386.4vmax;
+    mask-size: 100% 100%, 420vmax 386.4vmax;
+    -webkit-mask-position: 0 0, calc(var(--hx) - 210vmax) calc(var(--hy) - 193.2vmax);
+    mask-position: 0 0, calc(var(--hx) - 210vmax) calc(var(--hy) - 193.2vmax);
+    opacity: 0;
+  }
+}
+@keyframes si-zoom {
+  from { scale: 1; }
+  to { scale: 1.7; }
+}
+@keyframes si-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
