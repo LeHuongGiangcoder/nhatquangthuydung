@@ -1,4 +1,4 @@
-import { Playfair_Display } from "next/font/google";
+import { Pinyon_Script, Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
@@ -9,6 +9,18 @@ export const playfair = Playfair_Display({
   subsets: ["latin", "vietnamese"],
   weight: "variable",
   variable: "--font-display",
+  display: "swap",
+});
+
+/**
+ * Tên cô dâu chú rể và tiêu đề các phần — Pinyon Script: nét copperplate
+ * mảnh, chữ hoa uốn lượn, đủ dấu tiếng Việt. Ngày giờ, địa điểm vẫn dùng
+ * Playfair vì chữ số viết tay khó đọc.
+ */
+export const pinyon = Pinyon_Script({
+  subsets: ["latin", "vietnamese"],
+  weight: "400",
+  variable: "--font-script",
   display: "swap",
 });
 

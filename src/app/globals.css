@@ -29,6 +29,7 @@
 
   /* Typography */
   --font-display: var(--font-display), "Didot", Georgia, serif;
+  --font-script: var(--font-script), "Snell Roundhand", cursive;
   --font-body: var(--font-body), Georgia, serif;
 
   /* Nhịp dọc của section */
@@ -201,30 +202,30 @@
   }
 
   .display-1 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 9.4vw, 3.25rem);
-    line-height: 1.05;
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 12.4vw, 4.3rem);
+    line-height: 1.1;
     white-space: nowrap;
-    font-weight: 500;
-    letter-spacing: 0.005em;
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--color-olive);
     margin: 0;
   }
 
   .display-2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 8.2vw, 2.6rem);
+    font-family: var(--font-script);
+    font-size: clamp(2.3rem, 10.8vw, 3.4rem);
     line-height: 1.12;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--color-olive);
     margin: 0;
   }
 
   .display-3 {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 6.5vw, 2rem);
+    font-family: var(--font-script);
+    font-size: clamp(2rem, 8.6vw, 2.65rem);
     line-height: 1.2;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--color-olive);
     margin: 0;
   }
@@ -712,8 +713,8 @@
     line-height: calc(var(--u) * 24);
   }
   .sc-card .display-1 {
-    font-size: calc(var(--u) * 35.25);
-    line-height: calc(var(--u) * 37);
+    font-size: calc(var(--u) * 46);
+    line-height: calc(var(--u) * 44);
   }
   .sc-card .date-text {
     font-size: calc(var(--u) * 21.75);
@@ -827,8 +828,8 @@
     line-height: 1.5;
   }
   .si-name {
-    font-size: calc(var(--a) * 34);
-    line-height: calc(var(--a) * 38);
+    font-size: calc(var(--a) * 44);
+    line-height: calc(var(--a) * 46);
     color: var(--color-ink);
   }
   .si-copy .amp-mark {
@@ -977,7 +978,7 @@
     letter-spacing: 0.16em;
   }
   .pane-body .display-2 {
-    font-size: calc(var(--u) * 33);
+    font-size: calc(var(--u) * 42);
     white-space: nowrap;
   }
   .pane-body .body-text {
@@ -1086,7 +1087,7 @@
     letter-spacing: 0.12em;
   }
   .pane--agenda .display-2 {
-    font-size: calc(var(--u) * 30);
+    font-size: calc(var(--u) * 40);
   }
   /* Lớp mây mỏng sau chữ, tan hết trước khi chạm hai cột */
   .pane--agenda .pane-body::before {
@@ -1161,8 +1162,13 @@
     font-size: calc(var(--u) * 10);
     letter-spacing: 0.12em;
   }
+  /* Tiêu đề nằm trên lối đi sáng giữa hai hàng cây: giữ trong lối đi, thêm
+     quầng kem mờ để hai đầu chữ không chìm vào bụi cây xanh */
   .pane--artists .display-2 {
-    font-size: calc(var(--u) * 27);
+    font-size: calc(var(--u) * 32);
+    text-shadow:
+      0 0 calc(var(--u) * 6) rgb(250 245 235 / 0.95),
+      0 0 calc(var(--u) * 14) rgb(250 245 235 / 0.8);
   }
   .pane--artists .section-divider {
     max-width: calc(var(--u) * 140);
@@ -1460,8 +1466,8 @@
          dấu mũ) nhô ra khỏi padding box. background-clip: text chỉ tô trong
          padding box, không nới ra thì những nét đó bị cắt mất. Padding nới
          khung tô, margin âm trả lại đúng chừng ấy cho dòng chảy. */
-      padding-block: 0.3em;
-      margin-block: -0.3em;
+      padding: 0.3em 0.25em;
+      margin: -0.3em -0.25em;
       background-image: linear-gradient(
         100deg,
         var(--color-olive) 0 42%,

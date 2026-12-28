@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { alegreya, playfair } from "./fonts";
+import { alegreya, pinyon, playfair } from "./fonts";
 import { COUPLE, PARTIES, SITE_URL } from "@/lib/content";
 import "./globals.css";
 
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${playfair.variable} ${alegreya.variable}`}
+      className={`${playfair.variable} ${pinyon.variable} ${alegreya.variable}`}
     >
       <head>
         {/* Không có JS thì bỏ hẳn hiệu ứng reveal để nội dung luôn hiển thị */}
