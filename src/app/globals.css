@@ -29,7 +29,6 @@
 
   /* Typography */
   --font-display: var(--font-display), "Didot", Georgia, serif;
-  --font-date: var(--font-date), "Didot", Georgia, serif;
   --font-body: var(--font-body), Georgia, serif;
 
   /* Nhịp dọc của section */
@@ -206,7 +205,7 @@
     font-size: clamp(1.9rem, 9.4vw, 3.25rem);
     line-height: 1.05;
     white-space: nowrap;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: 0.005em;
     color: var(--color-olive);
     margin: 0;
@@ -216,7 +215,7 @@
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 8.2vw, 2.6rem);
     line-height: 1.12;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--color-olive);
     margin: 0;
   }
@@ -225,14 +224,15 @@
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 6.5vw, 2rem);
     line-height: 1.2;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--color-olive);
     margin: 0;
   }
 
   /* Chỉ dùng cho ngày tháng */
   .date-text {
-    font-family: var(--font-date);
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
     font-size: clamp(1.85rem, 8.6vw, 2.6rem);
     line-height: 1;
     letter-spacing: 0.06em;
@@ -249,14 +249,6 @@
   .date-text--sm {
     font-size: clamp(1.5rem, 7vw, 2rem);
     letter-spacing: 0.08em;
-  }
-
-  .date-text--xs {
-    font-family: var(--font-date);
-    font-size: 1.0625rem;
-    letter-spacing: 0.1em;
-    line-height: 1;
-    color: var(--color-olive);
   }
 
   /* Dòng "Dear, <tên khách>" và lời mời ngay trên tên cô dâu chú rể */
@@ -353,14 +345,6 @@
     margin-inline: auto;
     margin-block: 0.25rem 0;
     opacity: 0.85;
-  }
-
-  /* Dấu nối dùng chung: tên couple, mốc agenda */
-  .cross-mark {
-    display: block;
-    font-family: var(--font-display);
-    line-height: 1;
-    color: var(--color-olive);
   }
 
   /* Dấu "&" nối hai dòng tên — xem component Amp. Cỡ chữ, bề dài nét chỉ và
@@ -628,6 +612,16 @@
     inset: 0.5rem;
     border: 1px solid rgba(196, 162, 86, 0.42);
     pointer-events: none;
+  }
+
+  /* Tấm giấy đỡ chữ trên nền tranh — xem PaperSlip.tsx. Hình chín mảnh: góc
+     cong lõm + nét chỉ vàng kép, phần giữa (`fill`) là màu giấy. */
+  .paper-slip {
+    --slip: calc(var(--u) * 20);
+    width: 100%;
+    border: var(--slip) solid transparent;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M30 2H90A28 28 0 0 0 118 30V90A28 28 0 0 0 90 118H30A28 28 0 0 0 2 90V30A28 28 0 0 0 30 2Z' fill='%23fdfaf3' stroke='%23c4a256' stroke-width='2'/%3E%3Cpath d='M36 10H84A28 28 0 0 0 110 36V84A28 28 0 0 0 84 110H36A28 28 0 0 0 10 84V36A28 28 0 0 0 36 10Z' fill='none' stroke='%23c4a256' stroke-opacity='.45' stroke-width='1.2'/%3E%3C/svg%3E") 40 fill / var(--slip) stretch;
+    filter: drop-shadow(0 8px 16px rgba(43, 51, 37, 0.22));
   }
 
   .ty-spark {
@@ -944,16 +938,6 @@
     overflow-y: visible;
     --color-olive-soft: #5f5a3e;
   }
-  /* Chữ trên mặt hồ và trên trời xanh: mực sẫm hơn cho đủ tương phản */
-  .pane--ink {
-    --color-olive: #2b3325;
-    --color-olive-soft: #333c2d;
-  }
-  .pane--ink .section-divider {
-    filter: brightness(0.35);
-    opacity: 0.8;
-  }
-
   .pane-bg {
     position: absolute;
     top: 0;
@@ -1015,19 +999,19 @@
 
   /* ── 2. Biệt thự bên hồ: chữ trên mặt nước ── */
   .pane--time-venue .pane-body {
-    padding-top: calc(var(--u) * 206);
+    padding-top: calc(var(--u) * 249);
+    padding-inline: calc(var(--u) * 30);
   }
   .tv-block {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: calc(var(--u) * 6);
+    gap: calc(var(--u) * 4);
     font-variant-numeric: lining-nums;
   }
   .section-head + .tv-block {
     margin-top: calc(var(--u) * 14);
   }
-  .tv-label,
   .tv-date,
   .tv-venue,
   .tv-sub,
@@ -1035,15 +1019,9 @@
     margin: 0;
     color: var(--color-olive);
   }
-  .tv-label {
-    font-size: calc(var(--u) * 10.5);
-    font-weight: 600;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    line-height: 1.3;
-  }
   .tv-date {
-    font-family: var(--font-date);
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
     font-size: calc(var(--u) * 25);
     letter-spacing: 0.06em;
     line-height: 1.15;
@@ -1065,101 +1043,78 @@
     line-height: 1.4;
   }
   .tv-rule {
+    display: block;
+    margin-inline: auto;
     width: calc(var(--u) * 120);
     height: 1px;
-    margin-block: calc(var(--u) * 12);
-    background: linear-gradient(to right, transparent, var(--color-olive), transparent);
+    margin-block: calc(var(--u) * 9);
+    background: linear-gradient(to right, transparent, var(--color-gold), transparent);
     opacity: 0.55;
   }
   .tv-map {
-    margin-top: calc(var(--u) * 12);
+    height: calc(var(--u) * 38);
+    margin-top: calc(var(--u) * 9);
   }
 
-  /* ── 3. Loggia: chương trình trên khoảng trời trong vòm ── */
-  .pane--agenda .pane-body {
-    display: block;
-    padding-top: calc(var(--u) * 128);
-  }
-  .pane--agenda .display-2 {
-    font-size: calc(var(--u) * 29);
-  }
-  .agenda-track {
-    --agenda-row: calc(var(--u) * 72);
-    position: relative;
-    margin-top: calc(var(--u) * 12);
-  }
-  .agenda-path {
+  /* Du thuyền trôi từ phải sang trái, mũi thuyền hướng trái. Khung ngoài lo
+     đi ngang, ảnh bên trong lo bập bềnh. */
+  .tv-boat {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+    left: 50%;
+    top: calc(var(--u) * 176);
+    z-index: 1;
+    width: calc(var(--u) * 216);
+    aspect-ratio: 1000 / 278;
+    margin-left: calc(var(--u) * -108);
     pointer-events: none;
   }
-  .agenda-path path {
-    fill: none;
-    stroke: var(--color-ivory);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
+  .tv-boat-art {
+    width: 100%;
+    transform-origin: 60% 90%;
   }
-  .agenda-rows {
-    position: relative;
-    margin: 0;
+
+  /* ── 3. Loggia: tấm giấy treo giữa khoảng trời trong vòm ── */
+  .pane--agenda .pane-body {
+    padding-top: calc(var(--u) * 150);
+    padding-inline: calc(var(--u) * 52);
+  }
+  .agenda-list {
+    margin: calc(var(--u) * 14) 0 0;
     padding: 0;
     list-style: none;
+    text-align: left;
   }
-  .agenda-row {
+  .agenda-item {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 26) minmax(0, 1fr);
+    grid-template-columns: calc(var(--u) * 62) minmax(0, 1fr);
     align-items: center;
-    column-gap: calc(var(--u) * 12);
-    height: var(--agenda-row);
+    column-gap: calc(var(--u) * 14);
+    padding-block: calc(var(--u) * 11);
   }
-  .agenda-event {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--u) * 3);
-    grid-row: 1;
+  .agenda-item + .agenda-item {
+    border-top: 1px solid rgba(196, 162, 86, 0.38);
   }
-  .agenda-art {
-    grid-row: 1;
-    display: block;
-    width: auto;
-    height: calc(var(--u) * 62);
-    max-width: 100%;
-    object-fit: contain;
+  .agenda-item p,
+  .agenda-item h3 {
+    margin: 0;
   }
-  .agenda-row--left .agenda-event { grid-column: 1; align-items: flex-end; text-align: right; }
-  .agenda-row--left .agenda-art { grid-column: 3; justify-self: start; }
-  .agenda-row--right .agenda-event { grid-column: 3; align-items: flex-start; text-align: left; }
-  .agenda-row--right .agenda-art { grid-column: 1; justify-self: end; }
-  .agenda-node {
-    grid-column: 2;
-    grid-row: 1;
-    display: grid;
-    place-items: center;
-    width: calc(var(--u) * 26);
-    height: calc(var(--u) * 26);
-    border-radius: 50%;
-    background: var(--color-ivory);
+  .agenda-time {
+    font-family: var(--font-display);
+    font-size: calc(var(--u) * 20);
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+    color: #8a6a24;
   }
   .agenda-title {
-    margin: 0;
     font-family: var(--font-display);
-    font-size: calc(var(--u) * 17.5);
-    font-weight: 400;
-    line-height: 1.12;
+    font-size: calc(var(--u) * 17);
+    font-weight: 500;
+    line-height: 1.25;
     color: var(--color-olive);
-    text-wrap: balance;
   }
-  .agenda-event .date-text--xs {
-    margin: 0;
-    font-size: calc(var(--u) * 15.5);
-  }
-  .agenda-event .body-text {
-    font-size: calc(var(--u) * 13.5);
-    line-height: 1.35;
+  .pane-body .agenda-item .body-text {
+    font-size: calc(var(--u) * 14.5);
+    line-height: 1.4;
   }
 
   /* ── 4. Lối đi trong vườn: hai ca sĩ đứng trên lối ──
@@ -1297,22 +1252,51 @@
 
   /* ── 7. Hoàng hôn trên hồ: lời cảm ơn ── */
   .pane--thank-you .pane-body {
-    padding-top: calc(var(--u) * 112);
+    padding-top: calc(var(--u) * 94);
   }
   .ty-ribbon {
     left: calc(var(--u) * 3.5);
-    top: calc(var(--u) * 24);
+    top: calc(var(--u) * 8);
     width: calc(var(--u) * 368);
   }
   .ty-box {
     position: relative;
-    width: calc(var(--u) * 184);
-    margin-block: calc(var(--u) * 14) calc(var(--u) * 12);
+    width: calc(var(--u) * 214);
+    margin-block: calc(var(--u) * 10) calc(var(--u) * 8);
   }
   .ty-box-art {
     display: block;
     width: 100%;
     height: auto;
+  }
+  /* Vị trí đo từ ảnh gốc, do scripts/build-music-box.py in ra. Đĩa là ảnh tròn
+     nhìn từ trên xuống, bóp dẹt 0.356 cho đúng phối cảnh mặt hộp. */
+  .ty-record {
+    position: absolute;
+    left: 16.95%;
+    top: 39.62%;
+    width: 59.27%;
+    aspect-ratio: 1;
+    transform: scaleY(0.3563);
+  }
+  .ty-record img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .ty-dancers {
+    position: absolute;
+    left: 26.18%;
+    top: 17.08%;
+    width: 35.49%;
+    perspective: calc(var(--u) * 700);
+    perspective-origin: 55% 60%;
+  }
+  .ty-dancers img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 55% 50%;
   }
 
   /* ─────────── 11. HERO ─────────── */
@@ -1324,19 +1308,13 @@
     z-index: 1;
   }
 
-  .sc-wisteria {
-    left: calc(var(--u) * -31);
-    top: calc(var(--u) * -57);
-    width: calc(var(--u) * 437);
-    transform-origin: 50% 0%;
-  }
   .sc-curtain {
-    top: calc(var(--u) * -49);
-    width: calc(var(--u) * 267);
+    top: calc(var(--u) * -148);
+    width: calc(var(--u) * 306);
     filter: drop-shadow(0 6px 12px rgba(84, 78, 48, 0.12));
   }
-  .sc-curtain--l { left: calc(var(--u) * -64); }
-  .sc-curtain--r { right: calc(var(--u) * -64); }
+  .sc-curtain--l { left: calc(var(--u) * -76); }
+  .sc-curtain--r { right: calc(var(--u) * -76); }
   .sc-chandelier {
     left: calc(var(--u) * 122.5);
     top: calc(var(--u) * -57);
@@ -1374,11 +1352,34 @@
     top: calc(var(--u) * 547);
     width: calc(var(--u) * 61);
   }
-  /* Cặp đôi đi trên lối sỏi trước đài phun nước */
-  .sc-couple {
-    left: calc(var(--u) * 166);
-    bottom: calc(var(--u) * 12);
-    width: calc(var(--u) * 46);
+  /* Chú rể đánh đàn trên lối sỏi trước đài phun nước */
+  .sc-piano {
+    position: absolute;
+    left: calc(var(--u) * 136);
+    bottom: calc(var(--u) * 14);
+    z-index: 3;
+    width: calc(var(--u) * 104);
+    pointer-events: none;
+  }
+  .sc-piano-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sc-note {
+    position: absolute;
+    top: 26%;
+    width: calc(var(--u) * var(--note-size));
+    height: calc(var(--u) * var(--note-size));
+    overflow: visible;
+    opacity: 0;
+  }
+  .sc-note path {
+    fill: #3a4058;
+    stroke: var(--color-ivory);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    paint-order: stroke;
   }
 
   /* ─────────── 10. ANIMATION ─────────── */
@@ -1413,11 +1414,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Tắt chuyển động thì hero đứng yên, nhưng tiền cảnh vẫn phải hiện ra. */
-  .sc-couple {
-    opacity: 1;
-  }
-
   .reveal,
   .reveal.is-visible {
     opacity: 1;
@@ -1479,7 +1475,7 @@
     }
   }
 
-  /* ══ HERO DỰNG LÊN ══ khu vườn → hoa rủ buông → rèm buông → đèn thả xuống */
+  /* ══ HERO DỰNG LÊN ══ khu vườn → rèm buông → đèn thả xuống → tiếng đàn */
 
   /* Rèm buông xuống từ thanh treo rồi đung đưa rất khẽ */
   .sc-curtain {
@@ -1507,14 +1503,6 @@
       sc-glow-flicker 3.8s ease-in-out 3.1s infinite;
   }
 
-  /* Giàn hoa rủ buông dần từ trên xuống (mở clip từ mép trên), rồi đung đưa
-     rất khẽ quanh thanh treo như có gió lùa qua. */
-  .sc-wisteria {
-    animation:
-      sc-wisteria-in 2.2s cubic-bezier(0.3, 0.6, 0.3, 1) 0.2s both,
-      sc-wisteria-sway 10s ease-in-out 2.4s infinite alternate;
-  }
-
   /* Bồ câu hiện cùng khu vườn rồi lượn tại chỗ. Hai animation cùng động vào
      `translate`: cái sau thắng khi nó bắt đầu chạy, và vì nó dao động quanh
      gốc 0 nên không thấy giật lúc chuyển. */
@@ -1526,13 +1514,35 @@
   .sc-dove--a { --dove-delay: 0.9s; }
   .sc-dove--b { --dove-delay: 1.05s; }
 
-  /* Tiền cảnh dựng lên từ mép dưới. Trình duyệt hỗ trợ scroll timeline thì
-     luật trong @supports bên dưới thay bằng bản nở theo CUỘN. */
-  .sc-couple {
-    opacity: 0;
+  /* Cây đàn hiện lên từ mép dưới, rồi nốt nhạc bay lên và tan dần */
+  .sc-piano-art {
+    animation: sc-front-in 2s var(--ease-soft) 1.2s both;
   }
-  .sc-couple {
-    animation: sc-front-in 2s var(--ease-soft) 1.6s both;
+  .sc-note {
+    animation: sc-note-rise 6s ease-out infinite both;
+  }
+
+  /* Du thuyền: đứng chờ ở mép phải (đã ló nửa thân), khách cuộn tới tấm giấy
+     mới bắt đầu trôi — chạy từ lúc tải trang thì có người tới nơi đúng lúc
+     thuyền vừa ra khỏi khung. */
+  .tv-boat {
+    animation: tv-boat-drift 34s linear -8s infinite;
+  }
+  @supports selector(:has(*)) {
+    .pane--time-venue:not(:has(.reveal.is-visible)) .tv-boat {
+      animation-play-state: paused;
+    }
+  }
+  .tv-boat-art {
+    animation: tv-boat-bob 4.6s ease-in-out infinite alternate;
+  }
+
+  /* Hộp nhạc: đĩa than và cặp đôi quay cùng một nhịp, cùng chiều */
+  .ty-record img {
+    animation: ty-record-spin 10s linear infinite;
+  }
+  .ty-dancers img {
+    animation: ty-dancers-turn 10s linear -2.5s infinite;
   }
 
   /* Cánh đập: hai tấm thay nhau, lệch nhau đúng nửa nhịp */
@@ -1582,43 +1592,38 @@
     }
   }
 
-  /* Hiệu ứng gắn theo vị trí cuộn — trình duyệt chưa hỗ trợ thì phần tử đứng
-     yên ở trạng thái cuối, không mất gì. */
-  @supports (animation-timeline: view()) {
-    .sc-couple {
-      animation: sc-front-scroll linear both;
-      animation-timeline: view();
-      animation-range: entry 18% entry 92%;
-    }
-
-    /* Đường nối giữa các mốc chương trình vẽ dần theo cuộn */
-    /* Đường lượn "chảy" dần từ trên xuống theo cuộn. Dùng clip-path chứ không
-       dùng stroke-dasharray: nét không co giãn (non-scaling-stroke) làm độ
-       dài nét đứt tính theo pixel màn hình, đường sẽ đứt giữa chừng. */
-    #agenda .agenda-path {
-      animation: motion-reveal-down linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 55%;
-    }
-    #agenda li .cross-mark {
-      animation: motion-spin-in linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 45%;
-    }
+}
+@keyframes sc-note-rise {
+  0% { opacity: 0; translate: 0 0; scale: 0.5; rotate: -10deg; }
+  14% { opacity: 1; scale: 1; }
+  45% { translate: calc(var(--u) * var(--note-drift) * 0.25) calc(var(--u) * -62); rotate: 12deg; }
+  70% { opacity: 0.9; }
+  100% {
+    opacity: 0;
+    translate: calc(var(--u) * var(--note-drift)) calc(var(--u) * -150);
+    scale: 1.15;
+    rotate: -8deg;
   }
 }
-@keyframes motion-reveal-down {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
+@keyframes tv-boat-drift {
+  from { translate: calc(var(--u) * 296) 0; }
+  to { translate: calc(var(--u) * -296) 0; }
 }
-@keyframes motion-spin-in {
-  from { rotate: -90deg; opacity: 0; }
-  to { rotate: 0deg; opacity: 1; }
+@keyframes tv-boat-bob {
+  from { translate: 0 0; rotate: -0.7deg; }
+  to { translate: 0 calc(var(--u) * 2.5); rotate: 0.7deg; }
 }
-@keyframes sc-front-scroll {
-  0% { opacity: 0; translate: 0 9%; scale: 1.02; }
-  55% { opacity: 1; }
-  100% { opacity: 1; translate: 0 0; scale: 1; }
+@keyframes ty-record-spin {
+  to { rotate: -360deg; }
+}
+@keyframes ty-dancers-turn {
+  /* Bỏ qua 75°–105°: tấm hình phẳng mà quay đúng cạnh thì biến mất hẳn. Ở hai
+     góc này nó hẹp bằng nhau nên bước nhảy gần như không thấy. */
+  0% { transform: rotateY(-75deg); }
+  49.99% { transform: rotateY(75deg); }
+  50% { transform: rotateY(105deg); }
+  99.99% { transform: rotateY(255deg); }
+  100% { transform: rotateY(285deg); }
 }
 @keyframes sc-plane-in {
   from { opacity: 0; translate: 0 7%; scale: 1.04; }
@@ -1659,17 +1664,6 @@
   51% { opacity: 0.78; scale: 0.97; }
   70% { opacity: 1; scale: 1.02; }
   86% { opacity: 0.88; }
-}
-
-/* Hoa rủ buông xuống từ thanh treo */
-@keyframes sc-wisteria-in {
-  from { opacity: 0; clip-path: inset(0 0 100% 0); }
-  25% { opacity: 1; }
-  to { opacity: 1; clip-path: inset(0 0 0 0); }
-}
-@keyframes sc-wisteria-sway {
-  from { rotate: -0.6deg; }
-  to { rotate: 0.6deg; }
 }
 
 /* Tiền cảnh dựng lên từ mép dưới khi camera tới đủ gần */

@@ -1,21 +1,15 @@
+import { Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 
-/** Heading — DFVN TAN Mon Cheri (Việt hoá, có dấu đầy đủ) */
-export const moncheri = localFont({
-  src: "../../public/font/DFVNTAN-MONCHERI 2/DFVN TAN - MON CHERI.otf",
+/**
+ * Tên, tiêu đề và ngày tháng — Playfair Display: nét đậm nhạt rõ, đủ dấu tiếng
+ * Việt. Thay cho TAN Mon Cheri / TAN Pearl vì hai font đó khó đọc.
+ */
+export const playfair = Playfair_Display({
+  subsets: ["latin", "vietnamese"],
+  weight: "variable",
   variable: "--font-display",
   display: "swap",
-  adjustFontFallback: false,
-  fallback: ["Didot", "Cormorant Garamond", "Georgia", "serif"],
-});
-
-/** Chỉ dùng cho ngày tháng — TAN Pearl */
-export const tanPearl = localFont({
-  src: "../../public/font/TAN-PEARL-Regular.otf",
-  variable: "--font-date",
-  display: "swap",
-  adjustFontFallback: false,
-  fallback: ["Didot", "Georgia", "serif"],
 });
 
 /** Body — Alegreya */

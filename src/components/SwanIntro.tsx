@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Amp } from "@/components/Cross";
+import { Amp } from "@/components/Amp";
 import { COUPLE } from "@/lib/content";
 import { ART_H, ART_W, HEART, mountSwanRiver, type SwanRiver } from "@/lib/swanRiver";
 

@@ -70,12 +70,12 @@ export const PARTIES: Record<PartyId, Party> = {
   },
 };
 
-/** Chương trình buổi tiệc. `art` là minh hoạ đi kèm từng mốc giờ. */
+/** Chương trình buổi tiệc. */
 export const AGENDA = [
-  { time: "17:30", title: "Welcome Guest", desc: "Đón khách", art: "el-bouquet-white" },
-  { time: "18:30", title: "Toasting Ceremony", desc: "Nghi lễ", art: "el-champagne-tower" },
-  { time: "19:00", title: "Dinner", desc: "Khai tiệc", art: "el-dinner-setting" },
-  { time: "20:00", title: "Party", desc: "Đêm nhạc", art: "el-champagne-glasses" },
+  { time: "17:30", title: "Welcome Guest", desc: "Đón khách" },
+  { time: "18:30", title: "Toasting Ceremony", desc: "Nghi lễ" },
+  { time: "19:00", title: "Dinner", desc: "Khai tiệc" },
+  { time: "20:00", title: "Party", desc: "Đêm nhạc" },
 ] as const;
 
 /** Nghệ sĩ khách mời. Ảnh cắt từ design/singer-cutout.png (nền trong). */

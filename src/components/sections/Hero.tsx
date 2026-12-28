@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Amp } from "@/components/Cross";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Amp } from "@/components/Amp";
 import { Backdrop, Ornament } from "@/components/Pane";
 import { Reveal } from "@/components/Reveal";
 import { SwanIntro } from "@/components/SwanIntro";
@@ -20,8 +20,8 @@ type HeroProps = {
    Màn chào là đôi thiên nga (SwanIntro): bấm "Mở thiệp", hai chú bơi lại
    thành trái tim và hero hiện ra qua lỗ trái tim đó.
 
-   Nền là lát đầu của tranh Como. Trên khoảng trời treo giàn hoa rủ, hai tấm
-   rèm khép sát và đèn chùm; toạ độ của chúng nằm trong globals.css (.sc-*),
+   Nền là lát đầu của tranh Como. Trên khoảng trời treo hai tấm rèm và đèn
+   chùm, chú rể ngồi đánh đàn trước đài phun nước; toạ độ của chúng nằm trong globals.css (.sc-*),
    tính bằng --u nên luôn khớp với tranh ở mọi bề ngang.
    ─────────────────────────────────────────────────────────────────────────── */
 
@@ -37,6 +37,25 @@ const FLOCK = [
   { cls: "sc-bird--4", style: { width: "9%", left: "-38%", top: "25%" } },
   { cls: "sc-bird--5", style: { width: "13%", left: "-26%", top: "68%" } },
 ];
+/**
+ * Nốt nhạc bay lên từ cây đàn. `x` là chỗ xuất phát (% bề ngang đàn), `drift`
+ * là độ dạt ngang khi bay hết quãng, tính bằng --u.
+ */
+const NOTES = [
+  { x: 30, drift: -34, size: 19, dur: 5.2, delay: 0, glyph: "eighth" },
+  { x: 62, drift: 30, size: 21, dur: 6, delay: 0.9, glyph: "beam" },
+  { x: 44, drift: -12, size: 17, dur: 5.6, delay: 1.9, glyph: "eighth" },
+  { x: 74, drift: 46, size: 18, dur: 6.4, delay: 2.7, glyph: "eighth" },
+  { x: 24, drift: -52, size: 22, dur: 6.2, delay: 3.5, glyph: "beam" },
+  { x: 54, drift: 14, size: 18, dur: 5.4, delay: 4.4, glyph: "eighth" },
+] as const;
+
+const NOTE_PATH = {
+  eighth:
+    "M11 3v11.3a3.6 3 0 1 0 2 2.7V8.5c2.5.8 3.9 2.4 3.6 5.2 2-3.6.2-6.4-2.2-8-.9-.6-1.4-1.5-1.4-2.7Z",
+  beam: "M8 5.5v10.3a3.4 2.8 0 1 0 2 2.5V9.5l8-2v5.8a3.4 2.8 0 1 0 2 2.5V2.5Z",
+};
+
 // Mặc định `{}` để Hero vẫn gọi được không tham số — route /preview/[id] gom
 // các section vào một map `() => ReactNode`, thiếu nó là build TS đứt.
 export function Hero({ guestName }: HeroProps = {}) {
@@ -107,10 +126,39 @@ export function Hero({ guestName }: HeroProps = {}) {
       <Backdrop id="como-chateau" eager />
       <Ornament id="como-dove-left" cls="sc-dove sc-dove--a" />
       <Ornament id="como-dove-right" cls="sc-dove sc-dove--b" />
-      <Ornament id="garden-couple" cls="sc-couple" />
 
-      {/* Hoa đứng trước rèm trong DOM nên nằm DƯỚI rèm; quầng nến sau đèn. */}
-      <Ornament id="hero-wisteria" cls="sc-wisteria" />
+      {/* Chú rể đánh đàn trên lối sỏi, nốt nhạc bay lên từ cây đàn */}
+      <div className="sc-piano" aria-hidden>
+        <Image
+          src={ART["como-piano"].src}
+          alt=""
+          width={ART["como-piano"].w}
+          height={ART["como-piano"].h}
+          loading="eager"
+          sizes="(max-width: 480px) 30vw, 140px"
+          className="sc-piano-art"
+        />
+        {NOTES.map((n) => (
+          <svg
+            key={n.delay}
+            viewBox="0 0 24 24"
+            className="sc-note"
+            style={
+              {
+                left: `${n.x}%`,
+                "--note-size": n.size,
+                "--note-drift": n.drift,
+                animationDuration: `${n.dur}s`,
+                animationDelay: `${2.6 + n.delay}s`,
+              } as CSSProperties
+            }
+          >
+            <path d={NOTE_PATH[n.glyph]} />
+          </svg>
+        ))}
+      </div>
+
+      {/* Quầng nến nằm sau đèn. */}
       <Ornament id="arch-curtain-left" cls="sc-curtain sc-curtain--l" />
       <Ornament id="arch-curtain-right" cls="sc-curtain sc-curtain--r" />
       <span className="sc-glow" aria-hidden />
