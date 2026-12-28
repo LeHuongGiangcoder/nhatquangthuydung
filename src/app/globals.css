@@ -1188,9 +1188,8 @@
     white-space: nowrap;
   }
 
-  /* ─────────── 11. CẢNH MỞ — MỘT KHUNG, HAI MÀN ─────────── */
-  /* Intro và hero gộp làm một cảnh: camera đẩy tới, khung cổng bay vượt qua
-     ống kính, tiền cảnh hiện lên, vòm hoa đỉnh ở lại. Xem đầu Hero.tsx. */
+  /* ─────────── 11. HERO — VƯỜN LÂU ĐÀI, RÈM VÀ ĐÈN CHÙM ─────────── */
+  /* Không còn màn chào: trang mở thẳng vào hero. Xem đầu Hero.tsx. */
   .sc {
     /* Bề ngang khung — khai báo ở đây vì cả .sc-stage lẫn .sc-front-band đều
        phải rộng đúng bằng nhau. */
@@ -1203,8 +1202,7 @@
     --u: calc(var(--stage-w) / 375);
     /* Cao hơn màn hình một quãng: cảnh vườn cần chỗ kết thúc đàng hoàng dưới
        đáy (bãi cỏ → đài phun nước → bụi hoa tràn qua mép) thay vì bị mép
-       section cắt ngang giữa toà nhà. Màn chào vẫn khít đúng một màn hình vì
-       .sc-camera neo đỉnh và chỉ cao 100svh. */
+       section cắt ngang giữa toà nhà. */
     position: relative;
     z-index: 1;
     min-height: 132svh;
@@ -1214,8 +1212,8 @@
     overflow-y: visible;
   }
 
-  /* Camera — cú đẩy tới là MỘT transform duy nhất ở đây cho cả cảnh. Gốc đặt
-     hơi thấp hơn tâm vì ta tiến về phía lối đi, không phải về phía nóc nhà. */
+  /* Camera — khung nhìn hơi đẩy tới (scale 1.08) quanh một gốc thấp hơn tâm,
+     đúng góc nhìn của hero bản cũ sau cú đẩy camera. */
   .sc-camera {
     position: absolute;
     top: 0;
@@ -1226,6 +1224,7 @@
     align-items: center;
     justify-content: center;
     transform-origin: 50% 62%;
+    scale: 1.08;
   }
 
   /* Khung tỉ lệ CỐ ĐỊNH 375x812: cao bằng màn hình rồi suy ra bề ngang, nên
@@ -1286,7 +1285,7 @@
   .cer-bloom--5 { --cer-dur: 12s; --cer-delay: -3s; }
   .cer-bloom--6 { --cer-dur: 16s; --cer-delay: -8s; }
 
-  /* ── Đàn bồ câu bay ngang lúc chuyển cảnh ──
+  /* ── Đàn bồ câu bay ngang lúc hero vừa hiện ──
      Mỗi con là HAI tấm chồng khít nhau trong cùng một khung: cánh giương
      (dove-2) và cánh cụp (dove-3). Chúng thay nhau hiện bằng steps(1) nên
      cánh ĐẬP thật, chứ không phải một tấm ảnh trượt ngang. Hai ảnh gốc khác
@@ -1331,8 +1330,10 @@
     pointer-events: none;
   }
 
-  /* Nhóm khung cổng — rộng bằng MÀN HÌNH chứ không bằng sân khấu, xem chú
-     thích trong Hero.tsx. Cao bằng sân khấu nên mọi toạ độ dọc giữ nguyên. */
+  /* Nhóm rèm + vòm hoa — rộng bằng CỘT TRANG (màn hình trên điện thoại, 40rem
+     trên máy bàn) chứ không bằng sân khấu, xem chú thích trong Hero.tsx. Cao
+     bằng sân khấu nên toạ độ dọc giữ nguyên. Để 100vw thì trên máy bàn rèm to
+     gấp đôi cột trang và bị .sc xén mất gần hết. */
   .sc-frame {
     position: absolute;
     left: 50%;
@@ -1340,11 +1341,19 @@
     /* z-index BẮT BUỘC phải đặt: `translate` bên dưới tạo một stacking
        context riêng, nên z-index của đám con bên trong chỉ còn so với nhau,
        còn cả nhóm thì lấy z-index của chính nó. Để `auto` (=0) là toàn bộ
-       khung cổng chìm xuống dưới .sc-garden (z-1). */
+       rèm và đèn chìm xuống dưới .sc-garden (z-1). */
     z-index: 3;
-    width: 100vw;
+    width: min(100vw, 40rem);
     height: 100%;
     translate: -50% 0;
+  }
+
+  /* Đèn chùm + quầng nến — đo theo sân khấu */
+  .sc-lamp {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
   }
 
   .sc-layer {
@@ -1356,24 +1365,26 @@
   }
 
   /* Thang chiều sâu, từ xa ra gần:
-       1  khu vườn (cây xa → lâu đài → sân vườn → bồ câu → cặp đôi)
-       2  tiền cảnh (cây lớn, hai bụi hoa) — chỉ hiện khi camera tiến tới
-       3  .sc-frame — cả nhóm khung cổng, bên trong lại chia tiếp:
-            3  bậc thềm → rèm → cột → đèn chùm
-            4  vòm hoa đỉnh — lớp DUY NHẤT đi qua được cả hai màn
-            5  hoa chân khung — gần ống kính nhất nên nằm trên hết
+       1  khu vườn (cây xa → lâu đài → sân vườn → bồ câu)
+       2  tiền cảnh (hai bụi hoa, cặp đôi) — neo đáy section
+       3  .sc-frame — bên trong lại chia tiếp:
+            3  rèm
+            4  vòm hoa đỉnh — che chỗ rèm móc vào thanh treo
+       3  .sc-lamp — quầng nến → đèn chùm, đứng sau .sc-frame trong DOM
      Trong cùng một bậc thì thứ tự trong DOM quyết định. */
+  /* Khu vườn nằm thấp trong khung, chừa khoảng trời phía trên cho đèn chùm
+     và khối chữ của thiệp. */
   .sc-garden {
     position: absolute;
     inset: 0;
     z-index: 1;
+    translate: 0 35%;
+    scale: 1.05;
   }
-  .sc-tree,
   .sc-fg {
     z-index: 2;
   }
-  .sc-steps,
-  .sc-column,
+  .sc-glow,
   .sc-curtain,
   .sc-chandelier {
     z-index: 3;
@@ -1382,24 +1393,32 @@
   .sc-bloom--tr {
     z-index: 4;
   }
-  /* Hoa ở chân khung là thứ gần ống kính nhất trong cảnh, nên nằm trên cả
-     vòm hoa đỉnh lẫn mọi thứ khác của khung cổng. */
-  .sc-bloom--bl,
-  .sc-bloom--br,
-  .sc-verge {
-    z-index: 5;
-  }
-
-  /* Cột kéo cao rời khỏi tỉ lệ gốc — xem Hero.tsx. Thân cột là rãnh dọc lặp
-     lại nên kéo cao không lộ. */
-  .sc-column {
-    height: 74%;
-  }
   .sc-curtain {
     filter: drop-shadow(0 6px 12px rgba(84, 78, 48, 0.12));
   }
   .sc-chandelier {
-    transform-origin: 50% 4%;
+    transform-origin: 50% 0%;
+    filter: drop-shadow(0 4px 10px rgba(84, 78, 48, 0.18));
+  }
+
+  /* Quầng sáng ấm quanh năm ngọn nến của đèn chùm. Nằm SAU đèn: đặt trước
+     thì phủ một lớp vàng đục lên pha lê. Toạ độ ăn theo đèn (22% bề ngang,
+     tâm 50%, đỉnh 3.5% khung) — dải nến ở khoảng 55% chiều cao ảnh đèn. */
+  .sc-glow {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--stage-w) * 0.25);
+    width: calc(var(--stage-w) * 0.56);
+    aspect-ratio: 1.5;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 220, 150, 0.8),
+      rgba(255, 226, 168, 0.32) 45%,
+      rgba(255, 226, 168, 0) 100%
+    );
+    pointer-events: none;
   }
   .sc-dove {
     z-index: 2;
@@ -1422,26 +1441,23 @@
     pointer-events: none;
   }
 
-  /* Gốc nở của từng bó hoa đặt đúng chỗ nó "mọc ra" */
+  /* Gốc nở của từng bó hoa đặt đúng chỗ nó "mọc ra". Vòm hoa đỉnh nở to
+     (1.2) và dạt ra góc của nó để chừa khoảng giữa cho đèn và khối chữ. */
   .sc-bloom--tl {
     transform-origin: top left;
     --bloom-tilt: -6deg;
+    --canopy-x: -1;
   }
   .sc-bloom--tr {
     transform-origin: top right;
     --bloom-tilt: 6deg;
+    --canopy-x: 1;
   }
-  .sc-bloom--bl,
-  .sc-bloom--br {
-    transform-origin: bottom center;
+  .sc-bloom--tl,
+  .sc-bloom--tr {
+    translate: calc(var(--canopy-x) * 10%) 4%;
+    scale: 1.2;
   }
-  .sc-bloom--bl { --bloom-tilt: -6deg; }
-  .sc-bloom--br { --bloom-tilt: 6deg; }
-  .sc-verge {
-    transform-origin: bottom center;
-  }
-  .sc-verge--l { --bloom-tilt: -5deg; }
-  .sc-verge--r { --bloom-tilt: 5deg; }
   .sc-fg {
     transform-origin: bottom center;
   }
@@ -1449,122 +1465,13 @@
   .sc-fg--r { --bloom-tilt: 7deg; }
   .sc-fg--cl { --bloom-tilt: -4deg; }
   .sc-fg--cr { --bloom-tilt: 4deg; }
-  .sc-tree {
-    transform-origin: 30% 100%;
-  }
 
-  /* ── Màn 1: lời chào ── */
-  .sc-welcome {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 100svh;
-    z-index: 6;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: calc(var(--u) * 56);
-    padding-inline: calc(var(--u) * 20);
-    text-align: center;
-  }
-
-  /* Tấm nền sau khối chữ. Đây là nền CHỮ chứ không phải tint lên tranh: một
-     vệt kem toả dần ra mép, không có cạnh, nên tên nổi lên mà cảnh vườn phía
-     sau vẫn nhìn xuyên được. */
-  .sc-plate {
-    position: relative;
-    width: calc(var(--u) * 312);
-    padding: calc(var(--u) * 24) calc(var(--u) * 22);
-  }
-  .sc-plate::before {
-    content: "";
-    position: absolute;
-    inset: -8% -6%;
-    background: radial-gradient(
-      68% 58% at 50% 50%,
-      rgba(250, 248, 243, 0.94),
-      rgba(250, 248, 243, 0.66) 58%,
-      rgba(250, 248, 243, 0) 100%
-    );
-  }
-  .sc-plate > * {
-    position: relative;
-  }
-
-  /* Nét chỉ chạy một vòng quanh khối chữ. `pathLength=100` để độ dài nét
-     không phụ thuộc kích thước thật, nên dasharray tính được bằng %. */
-  .sc-plate-line {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .sc-plate-line path {
-    fill: none;
-    stroke: var(--color-gold);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.75;
-  }
-
-  .sc-welcome-eyebrow {
-    max-width: calc(var(--u) * 224);
-    margin: 0 auto calc(var(--u) * 18);
-    font-size: calc(var(--u) * 11);
-    letter-spacing: calc(var(--u) * 2.4);
-  }
-  /* Nhỏ hơn tên ở thiệp một bậc: tên phải lọt gọn trong khung nét chỉ, mà
-     khung đó lại phải hẹp hơn màn hình mới thấy được bốn cạnh. */
-  .sc-welcome-name {
-    font-size: calc(var(--u) * 28.5);
-    color: var(--color-ink);
-  }
-
-  /* Khoảng thở quanh dấu nối hai dòng tên: tên tiếng Việt có dấu cả trên lẫn
-     dưới (Nhật / Thùy), line-height 1.05 của .display-1 không chừa đủ chỗ nên
-     thiếu margin này là dấu dính vào chữ. */
-  .sc-welcome .amp-mark {
-    font-size: calc(var(--u) * 19);
-    margin-block: calc(var(--u) * 7);
-    --amp-gap: calc(var(--u) * 11);
-    --amp-rule: calc(var(--u) * 30);
-  }
-
-  /* Monogram bắc cầu giữa hai màn: đứng im ở tâm khối chữ, vô hình cho tới
-     lúc mở thiệp. */
-  /* Ô monogram trong thiệp chỉ giữ chỗ — con bay tới sẽ đứng lại che lên nó */
-  .sc-card-mono {
-    opacity: 0;
-  }
-
-  .sc-morph-mono {
-    position: absolute;
-    left: 50%;
-    top: 50svh;
-    z-index: 7;
-    width: calc(var(--u) * 97.5);
-    height: auto;
-    translate: -50% -50%;
-    opacity: 0;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  /* ── Màn 2: thiệp ── */
-  /* pointer-events: none khi chưa mở. Khối này cùng z-index với màn chào
-     nhưng đứng sau trong DOM nên nằm ĐÈ lên, và tuy opacity: 0 (vô hình) nó
-     vẫn ăn cú chạm. Trên màn cao thì chữ của nó nằm phía trên nút nên không
-     ai thấy gì; trên màn thấp nó rơi đúng vào nút "Mở thiệp" và nuốt mất cú
-     bấm — đó là vì sao 16 Pro Max bấm được mà SE thì không. */
+  /* ── Thiệp ── */
   /* Khối chữ của thiệp tính TẤT CẢ bằng --u, không dùng thang rem chung của
      site. Cảnh vườn co theo khung sân khấu, nên nếu chữ giữ nguyên px thì
      trên máy thấp (SE: khung chỉ còn 82%) chữ to vượt cảnh và tràn xuống đè
      lên lâu đài. Các số dưới đây là giá trị đo được ở bản gốc 375x812. */
   .sc-card {
-    pointer-events: none;
     position: absolute;
     inset-inline: 0;
     top: 0;
@@ -1574,73 +1481,6 @@
     align-items: center;
     padding: calc(var(--u) * 154) calc(var(--u) * 40) 0;
     text-align: center;
-  }
-
-  /* Nút kính mờ — panel kính: tint trắng rất nhẹ để vẫn nhìn xuyên qua được,
-     blur mạnh, viền sáng mảnh. Nằm trong luồng flex của .sc-welcome nên
-     KHÔNG tự canh giữa bằng position như bản cũ. */
-  .glass-btn {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: calc(var(--u) * 300);
-    height: calc(var(--u) * 64);
-    padding-inline: calc(var(--u) * 24);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    border-radius: calc(var(--u) * 28);
-    background: linear-gradient(
-      150deg,
-      rgba(255, 255, 255, 0.3),
-      rgba(255, 255, 255, 0.07) 48%,
-      rgba(255, 255, 255, 0.22)
-    );
-    backdrop-filter: blur(20px) saturate(118%);
-    box-shadow:
-      0 20px 44px -24px rgba(84, 78, 48, 0.55),
-      0 2px 10px -6px rgba(84, 78, 48, 0.28),
-      inset 0 1px 1px rgba(255, 255, 255, 0.8),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.28);
-    font-family: var(--font-body);
-    font-size: calc(var(--u) * 15);
-    font-weight: 600;
-    letter-spacing: calc(var(--u) * 4.8);
-    text-transform: uppercase;
-    text-indent: calc(var(--u) * 4.8);
-    line-height: 1;
-    color: var(--color-olive);
-    cursor: pointer;
-    /* Bỏ độ trễ 300ms và cử chỉ double-tap-to-zoom trên di động */
-    touch-action: manipulation;
-    transition:
-      background 0.4s var(--ease-soft),
-      translate 0.45s var(--ease-soft),
-      box-shadow 0.4s var(--ease-soft),
-      filter 0.45s ease-out,
-      opacity 0.45s ease-out;
-  }
-
-  .glass-btn:hover {
-    background: linear-gradient(
-      150deg,
-      rgba(255, 255, 255, 0.42),
-      rgba(255, 255, 255, 0.16) 48%,
-      rgba(255, 255, 255, 0.32)
-    );
-    translate: 0 -3px;
-    box-shadow:
-      0 14px 38px -14px rgba(84, 78, 48, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  }
-
-  .glass-btn:focus-visible {
-    outline: 2px solid rgba(84, 78, 48, 0.6);
-    outline-offset: 4px;
-  }
-
-  .sc[data-phase="open"] .sc-card {
-    pointer-events: auto;
   }
 
   .sc-card-mono {
@@ -1696,12 +1536,6 @@
     line-height: calc(var(--u) * 15.4);
   }
 
-  /* Mở xong thì màn chào thôi nhận chạm, nhường lại cho thiệp */
-  .sc[data-phase="opening"] .sc-welcome,
-  .sc[data-phase="open"] .sc-welcome {
-    pointer-events: none;
-  }
-
   /* Nút tắt/bật nhạc — nhỏ, nép góc, không tranh chỗ với nội dung thiệp */
   .sc-mute {
     position: fixed;
@@ -1726,11 +1560,6 @@
   .sc-mute:focus-visible {
     outline: 2px solid rgba(84, 78, 48, 0.6);
     outline-offset: 3px;
-  }
-
-  /* Khoá cuộn trang suốt màn chào */
-  body.intro-locked {
-    overflow: hidden;
   }
 
   /* ─────────── 11c. THỜI GIAN — VƯỜN LỄ CƯỚI ─────────── */
@@ -1923,13 +1752,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-btn {
-    transition-duration: 0.01ms !important;
-  }
-
-  /* Tắt chuyển động thì cảnh mở đứng yên ở trạng thái ĐÃ MỞ — không có cú đẩy
-     camera, nhưng tiền cảnh và khối chữ của thiệp vẫn phải hiện ra. */
-  .sc-tree,
+  /* Tắt chuyển động thì hero đứng yên, nhưng tiền cảnh vẫn phải hiện ra. */
   .sc-fg,
   .sc-couple {
     opacity: 1;
@@ -1956,12 +1779,6 @@
  * chuyển động trong máy thì thiệp đứng yên hoàn toàn.
  */
 @media (prefers-reduced-motion: no-preference) {
-  /* Vệt sáng trên tên chỉ chạy sau khi mở thiệp. `paused` giữ nguyên cả phần
-     delay, nên bỏ lớp khoá ra là chuỗi chạy lại từ đúng đầu. */
-  body.intro-locked .display-1--shine {
-    animation-play-state: paused;
-  }
-
   /* ── Vệt sáng chạy ngang tên cô dâu chú rể ──
      Dải vàng nằm trong chính nền chữ (background-clip: text) rồi trượt từ
      trái sang phải, nghỉ vài giây mới chạy lại. Bọc trong @supports vì nếu
@@ -2013,7 +1830,7 @@
         calc(var(--bloom-delay, 0.5s) + 1.65s) infinite;
   }
 
-  /* ══ MÀN 1 DỰNG LÊN ══ từ dưới lên: bậc thềm → cột → rèm → đèn chùm → hoa */
+  /* ══ HERO DỰNG LÊN ══ khu vườn → rèm buông → đèn thả xuống → hoa nở */
   .sc-stage {
     animation: sc-stage-in 1.6s var(--ease-soft) both;
   }
@@ -2027,40 +1844,42 @@
   .sc-g2 { animation-delay: 0.26s; }
   .sc-g3 { animation-delay: 0.42s; }
 
-  .sc-steps {
-    animation: sc-steps-in 1.3s var(--ease-soft) 0.1s both;
-  }
-  .sc-column {
-    transform-origin: bottom center;
-    animation: sc-column-in 1.4s cubic-bezier(0.22, 0.9, 0.3, 1) 0.35s both;
-  }
-  .sc-column--r { animation-delay: 0.48s; }
-
+  /* Rèm buông xuống từ thanh treo rồi đung đưa rất khẽ */
   .sc-curtain {
     animation:
-      sc-curtain-in 1.5s cubic-bezier(0.25, 0.85, 0.35, 1) 0.75s both,
-      sc-curtain-breathe 9s ease-in-out 2.4s infinite alternate;
+      sc-curtain-in 1.5s cubic-bezier(0.25, 0.85, 0.35, 1) 0.35s both,
+      sc-curtain-breathe 9s ease-in-out 2s infinite alternate;
   }
-  .sc-curtain--l { transform-origin: top left; --sweep: -1; }
+  .sc-curtain--l { transform-origin: top right; }
   .sc-curtain--r {
-    transform-origin: top right;
-    --sweep: 1;
-    animation-delay: 0.88s, 3.4s;
+    transform-origin: top left;
+    animation-delay: 0.48s, 3s;
     animation-duration: 1.5s, 11s;
   }
 
+  /* Đèn chùm thả xuống, đu khẽ quanh móc treo */
   .sc-chandelier {
     animation:
-      sc-chandelier-in 1.6s cubic-bezier(0.25, 1.05, 0.4, 1) 1.1s both,
-      sc-chandelier-swing 6s ease-in-out 2.8s infinite alternate;
+      sc-chandelier-in 1.6s cubic-bezier(0.25, 1.05, 0.4, 1) 0.7s both,
+      sc-chandelier-swing 6s ease-in-out 2.3s infinite alternate;
+  }
+  /* Quầng nến sáng lên sau khi đèn đã treo yên, rồi lập loè */
+  .sc-glow {
+    animation:
+      sc-glow-in 1.4s var(--ease-soft) 1.7s both,
+      sc-glow-flicker 3.8s ease-in-out 3.1s infinite;
   }
 
-  .sc-bloom--tl { --bloom-delay: 1.35s; --bloom-sway: 6.5s; }
-  .sc-bloom--tr { --bloom-delay: 1.5s; --bloom-sway: 8.2s; }
-  .sc-bloom--bl { --bloom-delay: 1.62s; --bloom-sway: 7.2s; }
-  .sc-bloom--br { --bloom-delay: 1.75s; --bloom-sway: 9s; }
-  .sc-verge--l { --bloom-delay: 1.2s; --bloom-sway: 7.8s; }
-  .sc-verge--r { --bloom-delay: 1.32s; --bloom-sway: 9.6s; }
+  /* Vòm hoa đỉnh nở ra rồi lắc lư. Dùng chuỗi riêng chứ không dùng
+     bloom-open: bloom-open kết thúc ở scale 1, mà vòm hoa phải đứng ở 1.2. */
+  .sc-bloom--tl,
+  .sc-bloom--tr {
+    animation:
+      sc-canopy-in 1.65s cubic-bezier(0.2, 0.9, 0.3, 1) var(--bloom-delay) both,
+      canopy-sway var(--bloom-sway) ease-in-out calc(var(--bloom-delay) + 1.65s) infinite;
+  }
+  .sc-bloom--tl { --bloom-delay: 1s; --bloom-sway: 13s; }
+  .sc-bloom--tr { --bloom-delay: 1.15s; --bloom-sway: 16.4s; }
 
   /* Bồ câu hiện cùng khu vườn rồi lượn tại chỗ. Hai animation cùng động vào
      `translate`: cái sau thắng khi nó bắt đầu chạy, và vì nó dao động quanh
@@ -2074,132 +1893,17 @@
   .sc-dove--b { --dove-delay: 1.05s; }
   .sc-dove--c { --dove-delay: 1.2s; }
 
-  /* Chữ màn chào: nền toả ra trước, nét chỉ chạy một vòng, rồi tới tên */
-  .sc-plate::before {
-    animation: sc-plate-in 1.4s var(--ease-soft) 1.5s both;
-  }
-  .sc-plate-line path {
-    stroke-dasharray: 100;
-    animation: sc-line-draw 4.4s cubic-bezier(0.33, 0, 0.2, 1) 1.5s both;
-  }
-  .sc-welcome-eyebrow { animation: sc-text-in 1.1s var(--ease-soft) 2.6s both; }
-  /* Hai tên lên CÙNG LÚC, kể cả dấu thánh giá giữa chúng. Cho lệch nhịp thì
-     tên chú rể hiện trước một mình, nhìn như tên cô dâu bị quên. */
-  .sc-welcome .sc-welcome-name,
-  .sc-welcome .amp-mark {
-    animation: sc-text-in 1.4s var(--ease-soft) 2.95s both;
-  }
-  .sc-open-btn { animation: sc-text-in 1.2s var(--ease-soft) 4.2s both; }
-
-  /* ══ CÚ ĐẨY CAMERA ══
-     Mọi thứ dưới đây chỉ chạy từ lúc data-phase rời khỏi "welcome". Thay hẳn
-     animation cũ chứ không chồng transition lên: trạng thái cuối của chuỗi
-     dựng màn 1 vẫn đang giữ translate/scale, transition không đè được một
-     animation đang fill. */
-
-  /* Chữ màn chào tan trước, nhường chỗ cho cú đẩy */
-  .sc[data-phase="opening"] .sc-plate,
-  .sc[data-phase="open"] .sc-plate,
-  .sc[data-phase="opening"] .sc-open-btn,
-  .sc[data-phase="open"] .sc-open-btn {
-    animation: sc-welcome-out 0.62s var(--ease-soft) both;
-    pointer-events: none;
-  }
-
-  /* Monogram bắc cầu: hiện ở tâm khối chữ, phình lên rồi bay tới chỗ của nó
-     trong thiệp — hai màn nối bằng một vật thể, không phải một cú mờ chồng. */
-  .sc[data-phase="opening"] .sc-morph-mono,
-  .sc[data-phase="open"] .sc-morph-mono {
-    animation: sc-mono-fly 2.6s cubic-bezier(0.3, 0.1, 0.25, 1) 0.45s both;
-  }
-
-  /* Camera tiến tới. Nhẹ thôi — khung hình vẫn là khung đó, cái đổi là các
-     lớp chứ không phải cú zoom. */
-  .sc[data-phase="opening"] .sc-camera,
-  .sc[data-phase="open"] .sc-camera {
-    animation: sc-push 3.2s cubic-bezier(0.42, 0, 0.3, 1) 0.62s both;
-  }
-
-  /* Khu vườn trôi xuống khi camera ngẩng lên, mở ra khoảng trời cho khối chữ
-     của thiệp. Đây là chỗ "khung hình vẫn vậy, chỉ lớp đổi chỗ". */
-  .sc[data-phase="opening"] .sc-garden,
-  .sc[data-phase="open"] .sc-garden {
-    animation: sc-garden-settle 3.2s cubic-bezier(0.42, 0, 0.3, 1) 0.62s both;
-  }
-
-  /* Khung cổng dạt ra khỏi khung theo hướng camera đi tới */
-  .sc[data-phase="opening"] .sc-curtain,
-  .sc[data-phase="open"] .sc-curtain {
-    animation: sc-curtain-out 2.6s cubic-bezier(0.5, 0.02, 0.3, 1) 0.62s both;
-  }
-  .sc[data-phase="opening"] .sc-curtain--r,
-  .sc[data-phase="open"] .sc-curtain--r {
-    animation-delay: 0.72s;
-  }
-  .sc[data-phase="opening"] .sc-chandelier,
-  .sc[data-phase="open"] .sc-chandelier {
-    animation: sc-chandelier-out 2.4s var(--ease-soft) 0.8s both;
-  }
-  .sc[data-phase="opening"] .sc-column--l,
-  .sc[data-phase="open"] .sc-column--l {
-    animation: sc-column-out 2.8s var(--ease-soft) 1s both;
-    --sweep: -1;
-  }
-  .sc[data-phase="opening"] .sc-column--r,
-  .sc[data-phase="open"] .sc-column--r {
-    animation: sc-column-out 2.8s var(--ease-soft) 1s both;
-    --sweep: 1;
-  }
-  .sc[data-phase="opening"] .sc-steps,
-  .sc[data-phase="open"] .sc-steps {
-    animation: sc-steps-out 2.6s var(--ease-soft) 0.9s both;
-  }
-  .sc[data-phase="opening"] .sc-bloom--bl,
-  .sc[data-phase="open"] .sc-bloom--bl,
-  .sc[data-phase="opening"] .sc-bloom--br,
-  .sc[data-phase="open"] .sc-bloom--br,
-  .sc[data-phase="opening"] .sc-verge,
-  .sc[data-phase="open"] .sc-verge {
-    animation: sc-base-out 2.6s var(--ease-soft) 0.8s both;
-  }
-
-  /* Vòm hoa đỉnh KHÔNG bay đi: nó chỉ nở thêm ra một chút và ở lại làm hai
-     góc hoa của thiệp. Đó là điểm tựa để mắt biết vẫn đang ở cùng một cảnh. */
-  .sc[data-phase="opening"] .sc-bloom--tl,
-  .sc[data-phase="open"] .sc-bloom--tl {
-    --canopy-x: -1;
-    animation: sc-canopy-settle 3s var(--ease-soft) 0.62s both,
-      canopy-sway 13s ease-in-out 3.62s infinite;
-  }
-  .sc[data-phase="opening"] .sc-bloom--tr,
-  .sc[data-phase="open"] .sc-bloom--tr {
-    --canopy-x: 1;
-    animation: sc-canopy-settle 3s var(--ease-soft) 0.62s both,
-      canopy-sway 16.4s ease-in-out 3.62s infinite;
-  }
-
-  /* Tiền cảnh dựng lên từ mép dưới khi camera tới đủ gần */
-  .sc-tree,
+  /* Tiền cảnh dựng lên từ mép dưới. Trình duyệt hỗ trợ scroll timeline thì
+     luật trong @supports bên dưới thay bằng bản nở theo CUỘN. */
   .sc-fg,
   .sc-couple {
     opacity: 0;
   }
-  .sc[data-phase="opening"] .sc-tree,
-  .sc[data-phase="open"] .sc-tree {
-    animation: sc-front-in 2.4s cubic-bezier(0.2, 0.8, 0.3, 1) 1.1s both,
-      sc-tree-sway 8s ease-in-out 4s infinite alternate;
+  .sc-fg {
+    animation: bloom-open 1.9s cubic-bezier(0.2, 0.9, 0.3, 1) 1.2s both;
   }
-  /* Tiền cảnh KHÔNG nở sẵn lúc mở thiệp nữa: nó nở dần theo CUỘN, nên khách
-     vừa kéo xuống vừa thấy bụi hoa bung ra và cặp đôi hiện lên. Trình duyệt
-     không hỗ trợ scroll timeline thì rơi về luật dưới @supports — hoa hiện
-     đủ, chỉ là không nở theo tay. */
-  .sc[data-phase="opening"] .sc-fg,
-  .sc[data-phase="open"] .sc-fg {
-    animation: bloom-open 1.9s cubic-bezier(0.2, 0.9, 0.3, 1) 1.5s both;
-  }
-  .sc[data-phase="opening"] .sc-couple,
-  .sc[data-phase="open"] .sc-couple {
-    animation: sc-front-in 2s var(--ease-soft) 1.9s both;
+  .sc-couple {
+    animation: sc-front-in 2s var(--ease-soft) 1.6s both;
   }
 
   /* Cánh đập: hai tấm thay nhau, lệch nhau đúng nửa nhịp */
@@ -2212,15 +1916,14 @@
   }
 
   /* Bay ngang qua khung, mỗi con một nhịp và một độ cao riêng */
-  .sc[data-phase="opening"] .sc-bird,
-  .sc[data-phase="open"] .sc-bird {
+  .sc-bird {
     animation: sc-bird-cross var(--fly-dur) cubic-bezier(0.35, 0, 0.55, 1) var(--fly-delay) both;
   }
-  .sc-bird--1 { --fly-delay: 0.9s; --fly-dur: 3.1s; --flap: 0.32s; --fly-rise: -16vh; }
-  .sc-bird--2 { --fly-delay: 1.15s; --fly-dur: 3.4s; --flap: 0.38s; --fly-rise: -11vh; }
-  .sc-bird--3 { --fly-delay: 1.35s; --fly-dur: 2.8s; --flap: 0.28s; --fly-rise: -21vh; }
-  .sc-bird--4 { --fly-delay: 1.6s; --fly-dur: 3.6s; --flap: 0.42s; --fly-rise: -8vh; }
-  .sc-bird--5 { --fly-delay: 1.05s; --fly-dur: 3s; --flap: 0.3s; --fly-rise: -18vh; }
+  .sc-bird--1 { --fly-delay: 1.3s; --fly-dur: 3.1s; --flap: 0.32s; --fly-rise: -16vh; }
+  .sc-bird--2 { --fly-delay: 1.55s; --fly-dur: 3.4s; --flap: 0.38s; --fly-rise: -11vh; }
+  .sc-bird--3 { --fly-delay: 1.75s; --fly-dur: 2.8s; --flap: 0.28s; --fly-rise: -21vh; }
+  .sc-bird--4 { --fly-delay: 2s; --fly-dur: 3.6s; --flap: 0.42s; --fly-rise: -8vh; }
+  .sc-bird--5 { --fly-delay: 1.45s; --fly-dur: 3s; --flap: 0.3s; --fly-rise: -18vh; }
 
 
   /* Bồ câu lơ lửng */
@@ -2304,14 +2007,12 @@
        Bụi hoa tiền cảnh và cặp đôi gắn tiến trình vào vị trí cuộn chứ không
        vào đồng hồ: kéo tới đâu hoa bung tới đó. Luật ở trên (theo đồng hồ)
        là đường lùi cho trình duyệt chưa hỗ trợ scroll timeline. */
-    .sc[data-phase="opening"] .sc-fg,
-    .sc[data-phase="open"] .sc-fg {
+    .sc-fg {
       animation: bloom-scroll linear both;
       animation-timeline: view();
       animation-range: entry 5% entry 98%;
     }
-    .sc[data-phase="opening"] .sc-couple,
-    .sc[data-phase="open"] .sc-couple {
+    .sc-couple {
       animation: sc-front-scroll linear both;
       animation-timeline: view();
       animation-range: entry 18% entry 92%;
@@ -2377,7 +2078,7 @@
   to { rotate: 0deg; opacity: 1; }
 }
 
-/* ── Cảnh mở: dựng màn 1, đẩy camera, tiền cảnh hiện lên ── */
+/* ── Hero: khu vườn, rèm, đèn chùm, tiền cảnh hiện lên ── */
 
 /* Hoa NỞ: co lại ở gốc, bung ra, vượt qua cỡ thật một nhịp rồi lắng về 1. */
 @keyframes bloom-open {
@@ -2414,8 +2115,8 @@
   75% { rotate: 2.6deg; scale: 1.03; }
 }
 
-/* Cùng lý do, nhưng vòm hoa đỉnh còn phải GIỮ chỗ mà sc-canopy-settle vừa đưa
-   nó tới (dạt ra góc, to lên 1.2). bloom-sway đặt `scale: 1` nên nếu dùng
+/* Cùng lý do, nhưng vòm hoa đỉnh còn phải GIỮ chỗ của nó (dạt ra góc, to lên
+   1.2). bloom-sway đặt `scale: 1` nên nếu dùng
    chung thì đúng lúc nó khởi động vòm hoa sẽ thụt từ 1.2 về 1 — đó là cú giật
    rõ nhất. Mỗi mốc ở đây vì thế lặp lại nguyên translate/scale của settle. */
 @keyframes canopy-sway {
@@ -2444,36 +2145,12 @@
   from { opacity: 0; translate: 0 7%; scale: 1.04; }
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
-@keyframes sc-tree-sway {
-  from { rotate: -1.1deg; }
-  to { rotate: 1.1deg; }
-}
 @keyframes sc-dove-hover {
   from { translate: 0 0; rotate: -1.2deg; }
   to { translate: -5px -9px; rotate: 1.2deg; }
 }
 
-@keyframes sc-steps-in {
-  from { opacity: 0; translate: 0 45%; }
-  to { opacity: 1; translate: 0 0; }
-}
-@keyframes sc-steps-out {
-  from { opacity: 1; translate: 0 0; scale: 1; }
-  to { opacity: 0; translate: 0 40%; scale: 1.45; }
-}
-
-/* Cột mọc lên từ bậc thềm, rồi trôi ra khỏi khung khi camera đi xuyên qua */
-@keyframes sc-column-in {
-  from { opacity: 0; scale: 1 0.55; }
-  to { opacity: 1; scale: 1 1; }
-}
-@keyframes sc-column-out {
-  from { opacity: 1; translate: 0 0; scale: 1; }
-  to { opacity: 0; translate: calc(var(--sweep) * 58%) 0; scale: 1.5; }
-}
-
-/* Rèm buông xuống từ thanh treo, rồi vén ra hai bên: trượt ngang ra mép, hơi
-   hất lên và thu hẹp lại như vải đang được túm về một phía. */
+/* Rèm buông xuống từ thanh treo */
 @keyframes sc-curtain-in {
   from { opacity: 0; scale: 1 0.25; }
   to { opacity: 1; scale: 1 1; }
@@ -2482,18 +2159,7 @@
   from { rotate: -0.5deg; }
   to { rotate: 0.5deg; }
 }
-@keyframes sc-curtain-out {
-  from { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
-  55% { opacity: 1; }
-  to {
-    opacity: 0;
-    translate: calc(var(--sweep) * 68%) -12%;
-    rotate: calc(var(--sweep) * 9deg);
-    scale: 0.7 1.12;
-  }
-}
-
-/* Đèn chùm thả xuống, đu khẽ, rồi kéo ngược lên lúc camera chui qua */
+/* Đèn chùm thả xuống rồi đu khẽ */
 @keyframes sc-chandelier-in {
   from { opacity: 0; translate: 0 -55%; }
   to { opacity: 1; translate: 0 0; }
@@ -2502,38 +2168,37 @@
   from { rotate: -1.6deg; }
   to { rotate: 1.6deg; }
 }
-@keyframes sc-chandelier-out {
-  from { opacity: 1; translate: 0 0; scale: 1; }
-  to { opacity: 0; translate: 0 -72%; scale: 1.35; }
+@keyframes sc-glow-in {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+/* Lập loè như nến thật: không đều nhịp, không bao giờ tắt hẳn */
+@keyframes sc-glow-flicker {
+  0%, 100% { opacity: 1; scale: 1; }
+  18% { opacity: 0.82; scale: 0.98; }
+  32% { opacity: 0.95; }
+  51% { opacity: 0.78; scale: 0.97; }
+  70% { opacity: 1; scale: 1.02; }
+  86% { opacity: 0.88; }
 }
 
-/* Hoa chân cột chìm xuống dưới khung */
-@keyframes sc-base-out {
-  from { opacity: 1; translate: 0 0; scale: 1; }
-  to { opacity: 0; translate: 0 38%; scale: 1.45; }
+/* Vòm hoa đỉnh nở ra từ góc, tới đúng chỗ đứng của nó (dạt ra góc, 1.2) */
+@keyframes sc-canopy-in {
+  0% {
+    opacity: 0;
+    translate: calc(var(--canopy-x, 0) * 10%) 4%;
+    scale: 0.55;
+    rotate: var(--bloom-tilt, -6deg);
+  }
+  45% { opacity: 1; }
+  100% {
+    opacity: 1;
+    translate: calc(var(--canopy-x, 0) * 10%) 4%;
+    scale: 1.2;
+    rotate: 0deg;
+  }
 }
 
-/* Vòm hoa đỉnh KHÔNG đi đâu cả — chỉ nở thêm và lùi lên một chút để thành
-   hai góc hoa của thiệp. */
-/* Vòm hoa đỉnh KHÔNG đi đâu cả — nó nở to thêm rồi dạt RA GÓC của nó, vừa
-   để "nở rộ" khi camera tới gần, vừa chừa khoảng giữa cho khối chữ của thiệp
-   khỏi bị tán lá chèn vào. */
-@keyframes sc-canopy-settle {
-  from { translate: 0 0; scale: 1; }
-  to { translate: calc(var(--canopy-x, 0) * 10%) 4%; scale: 1.2; }
-}
-
-/* ══ CÚ ĐẨY CAMERA ══ */
-@keyframes sc-push {
-  from { scale: 1; }
-  to { scale: 1.08; }
-}
-/* Khu vườn trôi xuống khi camera ngẩng lên — đây là chỗ mở ra khoảng trời
-   cho khối chữ của thiệp, "khung hình vẫn vậy, chỉ lớp đổi chỗ". */
-@keyframes sc-garden-settle {
-  from { translate: 0 0; scale: 1; }
-  to { translate: 0 35%; scale: 1.05; }
-}
 /* Tiền cảnh dựng lên từ mép dưới khi camera tới đủ gần */
 @keyframes sc-front-in {
   from { opacity: 0; translate: 0 16%; scale: 1.06; }
@@ -2551,41 +2216,6 @@
   10% { opacity: 1; }
   82% { opacity: 1; }
   100% { opacity: 0; translate: 155vw var(--fly-rise); rotate: 3deg; }
-}
-
-/* ── Chữ màn chào ── */
-@keyframes sc-plate-in {
-  from { opacity: 0; scale: 0.9; }
-  to { opacity: 1; scale: 1; }
-}
-/* Nét chỉ chạy một vòng quanh khối chữ. pathLength=100 trên <rect> nên
-   dasharray tính theo phần trăm chu vi, không phụ thuộc kích thước thật. */
-@keyframes sc-line-draw {
-  from { stroke-dashoffset: 100; opacity: 0; }
-  8% { opacity: 0.75; }
-  to { stroke-dashoffset: 0; opacity: 0.75; }
-}
-@keyframes sc-text-in {
-  from { opacity: 0; translate: 0 14px; }
-  to { opacity: 1; translate: 0 0; }
-}
-@keyframes sc-welcome-out {
-  from { opacity: 1; scale: 1; filter: blur(0); }
-  to { opacity: 0; scale: 0.9; filter: blur(8px); }
-}
-/* Monogram bắc cầu: nhô lên từ tâm khối chữ rồi bay tới chỗ của nó trong
-   thiệp, nơi monogram thật của thiệp đang hiện ra đúng lúc đó. */
-/* Toạ độ đích do Hero.tsx đo thật rồi ghi vào --mono-dx/dy/scale. Kết thúc
-   ở opacity 1: nó ĐỨNG LẠI làm monogram của thiệp chứ không tan đi. */
-@keyframes sc-mono-fly {
-  0% { opacity: 0; translate: -50% -50%; scale: 0.5; }
-  18% { opacity: 1; scale: 1.08; }
-  34% { opacity: 1; scale: 1; }
-  100% {
-    opacity: 1;
-    translate: calc(-50% + var(--mono-dx, 0px)) calc(-50% + var(--mono-dy, -150px));
-    scale: var(--mono-scale, 0.5);
-  }
 }
 
 /* Parallax dùng chung: --drift dương là tụt lại sau trang, âm là vượt lên. */
