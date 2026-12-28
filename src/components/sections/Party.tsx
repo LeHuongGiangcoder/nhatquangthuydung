@@ -3,7 +3,6 @@ import { Agenda } from "@/components/sections/Agenda";
 import { Artists } from "@/components/sections/Artists";
 import { Dresscode } from "@/components/sections/Dresscode";
 import { Rsvp } from "@/components/sections/Rsvp";
-import { FlowerDivider } from "@/components/FlowerDivider";
 import { PARTIES } from "@/lib/content";
 
 /**
@@ -15,12 +14,9 @@ import { PARTIES } from "@/lib/content";
 export function Party() {
   return (
     <>
-      {/* Không có dải hoa sau Thời gian & Địa điểm: section đó đã kết bằng
-          tranh lễ đường, thêm dải hoa nữa là hai lớp trang trí chồng nhau. */}
       <TimeVenue party={PARTIES.main} />
       <Agenda />
       <Artists />
-      <FlowerDivider id="flower-divider-b" />
       <Dresscode />
       <Rsvp party={PARTIES.main} />
     </>

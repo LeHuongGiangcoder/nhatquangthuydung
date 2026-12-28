@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Divider } from "@/components/Divider";
-import { HeadArt } from "@/components/HeadArt";
+import { Pane } from "@/components/Pane";
 import { Reveal } from "@/components/Reveal";
 import { AGENDA, ARTISTS } from "@/lib/content";
 
@@ -8,22 +8,19 @@ import { AGENDA, ARTISTS } from "@/lib/content";
 const PARTY = AGENDA[AGENDA.length - 1];
 
 /**
- * Đêm nhạc — nghệ sĩ khách mời. Chỉ một điểm nhấn trang trí là bó hoa trên
- * tiêu đề (R5). Ảnh nghệ sĩ cắt từ design/singer-cutout.png (nền trong suốt
- * sẵn), chân ảnh vuốt mờ thay vì cắt ngang.
+ * Đêm nhạc — hai ca sĩ đứng trên lối đi giữa vườn. Ảnh cắt từ
+ * design/singer-cutout.png (nền trong suốt sẵn), chân ảnh vuốt mờ vào lối đi.
  */
 export function Artists() {
   return (
-    <section id="artists" className="section section--fit section--after-ribbon section--before-divider relative">
-      <div className="section-inner">
+    <Pane id="artists" art="como-garden">
         <Reveal className="section-head">
-          <HeadArt id="el-flower-5" height="6rem" />
           <p className="eyebrow">Nghệ sĩ khách mời</p>
           <h2 className="display-2">Đêm nhạc</h2>
           <Divider />
         </Reveal>
 
-        <Reveal delay={1} className="flex flex-col items-center gap-[var(--space-3)] text-center">
+        <Reveal delay={1} className="artist-intro">
           <p className="music-time">
             <span>{PARTY.time}</span>
             <span aria-hidden>·</span>
@@ -35,7 +32,7 @@ export function Artists() {
           </p>
         </Reveal>
 
-        <ul className="artist-grid mt-[var(--space-4)]">
+        <ul className="artist-grid">
           {ARTISTS.map((a, i) => (
             <Reveal
               key={a.name}
@@ -52,11 +49,10 @@ export function Artists() {
                 className="artist-photo"
               />
               <p className="artist-name">{a.name}</p>
-              <p className="eyebrow eyebrow--tight mt-[var(--space-1)]">Ca sĩ khách mời</p>
+              <p className="eyebrow eyebrow--tight">Ca sĩ khách mời</p>
             </Reveal>
           ))}
         </ul>
-      </div>
-    </section>
+      </Pane>
   );
 }

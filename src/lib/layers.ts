@@ -164,7 +164,29 @@ export const CEREMONY = {
 } as const;
 
 /** Mọi hình Decor có thể dùng — LAYERS chỉ khác ở chỗ có thêm toạ độ canvas. */
-export const ART = { ...LAYERS, ...ELEMENTS };
+/**
+ * Tranh Como — một bức tranh dọc 1080 × 13440 liền mạch, cắt thành 7 lát, mỗi
+ * lát là nền của một section. Lát nào cũng dài hơn section 24px và gối lên lát
+ * sau, nên chỗ nối không bao giờ hở vạch dù chiều cao bị làm tròn pixel.
+ * Lát 01 có thêm 660px trời phía trên (đỉnh tranh lật gương) cho rèm, đèn và chữ.
+ */
+const COMO = {
+  "como-chateau": { src: "/como/01-chateau.webp", w: 1080, h: 2604 },
+  "como-lake": { src: "/como/02-lake.webp", w: 1080, h: 1944 },
+  "como-loggia": { src: "/como/03-loggia.webp", w: 1080, h: 1944 },
+  "como-garden": { src: "/como/04-garden.webp", w: 1080, h: 1944 },
+  "como-arch": { src: "/como/05-arch.webp", w: 1080, h: 1944 },
+  "como-paper": { src: "/como/06-paper.webp", w: 1080, h: 1944 },
+  "como-sunset": { src: "/como/07-sunset.webp", w: 1080, h: 1920 },
+  "como-dove-left": { src: "/como/dove-left.webp", w: 411, h: 291 },
+  "como-dove-right": { src: "/como/dove-right.webp", w: 319, h: 380 },
+  "como-flowers": { src: "/como/trailing-flowers.webp", w: 1020, h: 597 },
+  "como-table": { src: "/como/reception-table.webp", w: 988, h: 1456 },
+  "como-ribbon": { src: "/como/silk-ribbon.webp", w: 997, h: 201 },
+  "como-music-box": { src: "/como/music-box.webp", w: 548, h: 574 },
+} as const;
+
+export const ART = { ...LAYERS, ...ELEMENTS, ...COMO };
 export type ArtId = keyof typeof ART;
 
 /** Cô dâu chú rể đi trên lối vào của tranh lễ đường.

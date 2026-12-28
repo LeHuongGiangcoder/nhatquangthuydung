@@ -47,35 +47,17 @@
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   QUY TẮC KHOẢNG CÁCH — áp dụng cho mọi section, không đặt số lẻ tẻ
-   ------------------------------------------------------------------
-   Thang 5 bậc, mọi khoảng cách dọc chỉ lấy từ đây:
-     --space-1  0.5rem   chữ đi liền: tên ↔ chú thích, số ↔ nhãn
-     --space-2  1rem     trong một cụm: minh hoạ tiêu đề ↔ eyebrow
-     --space-3  1.5rem   giữa các phần tử của một khối (monogram ↔ tên)
-     --space-4  2.5rem   giữa các khối trong section; tiêu đề → nội dung;
-                         khoảng hở ngang giữa nội dung và trục (agenda)
-     --space-5  3.5rem   đệm trên / dưới của section
-   Luật đi kèm:
-   R1. Section: đệm dọc = --space-5 (.section--fit).
-   R2. Tiêu đề: minh hoạ → eyebrow = --space-2; eyebrow → tiêu đề =
-       --heading-gap; hoa văn → nội dung = --space-4.
-   R3. Các khối kế nhau trong section cách nhau --space-4.
-   R4. Section giáp dải hoa ngăn (FlowerDivider): cạnh giáp được đệm
-       --divider-clear = nửa chiều cao dải hoa + --space-4, để dải hoa
-       luôn cách nội dung hai bên đúng một nhịp.
-   R5. Mỗi màn hình chỉ một "điểm nhấn" trang trí. Section đã có dải hoa
-       mở đầu thì bỏ minh hoạ trên tiêu đề; trang trí phụ chỉ nằm ở mép.
-   ══════════════════════════════════════════════════════════════════ */
 :root {
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
   --space-5: 3.5rem;
-  /* Dải hoa rộng min(92% trang, 34rem), tỉ lệ ảnh ~0.27 → nửa cao ≈ 0.14 × rộng */
-  --divider-clear: calc(min(92vw, 34rem) * 0.14 + var(--space-4));
+  /* Bề ngang trang. Trên máy bàn dừng ở 30rem: section cao 16/9 bề ngang nên
+     rộng hơn nữa là mỗi section vượt quá một màn hình. */
+  --page-w: min(100vw, 30rem);
+  /* 1u = 1px của bản thiết kế rộng 375 */
+  --u: calc(var(--page-w) / 375);
 
   /* Biến layout dùng lại ở mọi nơi */
   --gutter: 1.5rem;
@@ -146,74 +128,11 @@
      để site luôn giữ tỉ lệ "tấm thiệp" */
   .page-shell {
     width: 100%;
-    max-width: 40rem;
+    max-width: var(--page-w);
     margin-inline: auto;
     position: relative;
     background-color: var(--color-cream);
-  }
-
-  /* Mọi section dùng class này */
-  /* Mỗi section chiếm trọn 1 viewport, nội dung căn giữa theo chiều dọc.
-     Nếu nội dung cao hơn viewport thì section tự giãn (min-height). */
-  .section {
-    position: relative;
-    isolation: isolate;
-    /* `clip` chứ không `hidden`: cả hai đều xén phần tràn ra, nhưng `hidden`
-       biến khung thành MỘT SCROLL CONTAINER riêng, và animation-timeline:
-       view() sẽ bám vào nó thay vì bám vào trang — tiến trình đầy ngay từ
-       đầu, hoa nở sẵn hết chứ không nở theo cuộn. */
-    /* Xén NGANG nhưng để tràn DỌC: trang trí ở gấu section nhờ vậy nối sang
-       section kế tiếp thay vì bị cắt ngang một nhát. `clip` chứ không
-       `hidden` vì `hidden` biến khung thành một scroll container riêng, và
-       animation-timeline: view() sẽ bám vào nó thay vì bám vào trang —
-       tiến trình đầy ngay từ đầu, hoa nở sẵn hết chứ không nở theo cuộn.
-       Nền giấy không còn vẽ ở đây: nó là một tấm cố định sau toàn trang
-       (body::before). */
-    overflow-x: clip;
-    overflow-y: visible;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100svh;
-    padding-block: var(--spacing-section);
-  }
-
-  /* Section tự do chiều cao — dùng cho hero (tự canh bằng flex bên trong) */
-  .section--flush {
-    padding-block: 0;
-    justify-content: flex-start;
-  }
-
-  /* Section nhiều nội dung — thu padding để vẫn gói trong 1 viewport */
-  .section--dense {
-    padding-block: 2rem;
-  }
-
-  /* Section không cần chiếm hết viewport (dải phân cách, phần phụ) */
-  .section--auto {
-    min-height: 0;
-    padding-block: 3rem;
-  }
-
-  /* Section cao theo nội dung.
-     `.section` mặc định cao đúng 1 viewport và canh giữa theo chiều dọc; với
-     section ngắn (dresscode, rsvp, thank you) phần dư bị chia đôi thành hai
-     khoảng trống trên/dưới, hai section cạnh nhau cộng lại thành một mảng
-     trắng rất lớn. Bỏ sàn 100svh thì khoảng cách giữa chúng chỉ còn đúng
-     padding — cố định và đọc được. */
-  .section--fit {
-    min-height: 0;
-    padding-block: var(--spacing-section-fit);
-  }
-
-  /* Section nằm ngay dưới gấu ruy băng: dải nơ thả xuống sâu ~26% bề ngang
-     trang, nên đệm trên phải lớn hơn thế thì tiêu đề mới nằm dưới nơ. Tính
-     theo bề ngang trang (tối đa 40rem) vì ruy băng co giãn theo bề ngang. */
-  /* Section có cành hoa rum ôm góc trên trái: đẩy tiêu đề xuống dưới phần hoa
-     vắt ngang (~20% bề ngang trang tính từ mép trên). Tính theo bề ngang trang
-     vì ảnh hoa co giãn theo bề ngang. */
-  .section--lily {
-    padding-top: max(var(--spacing-section-fit), calc(min(100vw, 40rem) * 0.2 + 1.5rem));
+    box-shadow: 0 0 60px -10px rgba(84, 78, 48, 0.28);
   }
 
   /* Ô bẫy chống spam của form RSVP: đưa hẳn ra ngoài màn hình thay vì
@@ -237,31 +156,6 @@
     line-height: 1.5;
     color: #7a3a30;
     text-align: center;
-  }
-
-  /* Ngay dưới gấu ruy băng: chỉ chừa đúng dải băng ngang (~10% bề ngang
-     trang) + một nhịp --space-4. Đuôi nơ thả dọc mép phải, không đụng tiêu
-     đề canh giữa nên không cần đẩy tiêu đề xuống dưới cả đuôi nơ. */
-  .section--after-ribbon {
-    padding-top: calc(min(100vw, 40rem) * 0.1 + var(--space-4));
-  }
-
-  /* R4 — giáp dải hoa ngăn */
-  .section--before-divider {
-    padding-bottom: max(var(--space-5), var(--divider-clear));
-  }
-  .section--after-divider {
-    padding-top: max(var(--space-5), var(--divider-clear));
-  }
-
-  /* Nội dung bên trong section — luôn nằm trên decor */
-  .section-inner {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: var(--content-max);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
   }
 
   /* Stack dọc chuẩn */
@@ -423,91 +317,6 @@
     margin: 0;
   }
 
-  /* ─────────── 5. DECOR ─────────── */
-  /* Ảnh watercolor: luôn giữ nguyên độ nét, không làm mờ, không phủ màu */
-  .decor {
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    user-select: none;
-    height: auto;
-    opacity: 1;
-    filter: none;
-    mix-blend-mode: normal;
-    /* Preflight của Tailwind đặt `img { max-width: 100% }`, nên mọi decor khai
-       báo rộng hơn 100% đều bị ép về đúng bề ngang section — dải hoa dài vẫn
-       hụt hai mép dù đã tăng width. Decor phải được phép tràn ra ngoài. */
-    max-width: none;
-  }
-
-  .decor--front {
-    z-index: 3;
-  }
-
-  /**
-   * Gấu section: dải trang trí bám chân section. Chiều cao gấu tính theo bề
-   * ngang (aspect-ratio) nên mọi lớp neo bằng % bên trong — hoa, ruy băng —
-   * giữ nguyên tương quan với nhau ở mọi bề ngang màn hình.
-   */
-  .section-hem {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  /* Gấu ruy băng: cao ~13% bề ngang, vừa đúng dải băng ngang của ảnh ruy băng
-     (dải băng chiếm ~12% bề ngang ảnh khi ảnh rộng 105%). */
-  .section-hem--ribbon {
-    aspect-ratio: 100 / 13;
-  }
-
-  /* Vuốt mờ chân dải hoa: ảnh hoa cắt thẳng ở mép dưới, ruy băng lượn sóng
-     không tự che kín được đường cắt đó. */
-  .section-hem > .hem-flowers {
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
-  }
-
-  /* Ruy băng trải hơn cả bề ngang: đầu mút bên trái thò ra ngoài mép, nơ và
-     đuôi dạt hẳn về mép phải để không đè lên chữ của section kế tiếp.
-
-     left PHẢI bằng đúng 100% - width: ảnh ruy băng đã được cắt sát, nơ và dải
-     đuôi chạm đúng mép phải của ảnh. Thò ra dù chỉ 1% là section (overflow-x:
-     clip) xén thẳng một đường dọc qua vòng nơ và thân đuôi — trên điện thoại
-     hẹp trông như ruy băng chưa vẽ xong. Mép trái thì chỉ là sợi mảnh nhạt
-     dần nên thò bao nhiêu cũng không ai thấy. */
-  .section-hem > .hem-ribbon {
-    position: absolute;
-    top: 0;
-    left: -5%;
-    z-index: 2;
-    width: 105%;
-    max-width: none;
-    height: auto;
-    filter: drop-shadow(0 3px 5px rgba(84, 78, 48, 0.18));
-  }
-
-  /* Vuốt mờ chân section: nằm trên decor (z-0) nhưng dưới nội dung (z-2), nên
-     hoa lá tan dần vào nền kem thay vì bị cắt ngang một đường thẳng ở mép. */
-  .section-fade-bottom {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 16%;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--color-cream) 88%);
-  }
-
-  /* Cho decor tràn lên/xuống sang section kế bên.
-     overflow-x: clip + overflow-y: visible là cặp DUY NHẤT giữ được ý đồ này:
-     hidden + visible sẽ bị tính lại thành auto và sinh thanh cuộn. */
-  /* Giữ lại cho tương thích: tràn dọc nay là mặc định của .section, nên
-     class này không còn làm gì thêm. */
-  .section--bleed {
-    overflow-y: visible;
-  }
 
   /* ─────────── 6. DIVIDER ─────────── */
   .rule {
@@ -800,75 +609,6 @@
     box-shadow: var(--shadow-paper);
   }
 
-  /* Bảng màu dresscode */
-  /* Một hàng duy nhất, các đĩa màu chồng nhẹ lên nhau như bảng màu mẫu.
-     flex:1 cho mọi cột bằng nhau, margin âm kéo đĩa sau đè lên đĩa trước. */
-  /* Bảng màu nằm trong tấm giấy ren: 8 đĩa màu (hai hàng bốn), không chữ,
-     đĩa to hết cỡ lòng giấy. Kích thước theo bề ngang tấm giấy (cqw). */
-  .swatch-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5cqw 4.5cqw;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .swatch {
-    display: flex;
-    justify-content: center;
-  }
-
-  .swatch-dot {
-    display: block;
-    width: 13.5cqw;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    /* Viền vàng mảnh, không đổ bóng — bảng màu phải sạch, phẳng */
-    border: 1px solid var(--color-gold);
-    box-shadow: none;
-  }
-
-  /* ── Dresscode: tấm giấy ren chứa bảng màu ── */
-  .dress-card {
-    position: relative;
-    margin-top: var(--space-4);
-    margin-inline: calc(var(--gutter) * -0.5);
-    container-type: inline-size;
-  }
-
-  .dress-card-paper {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 10px 18px rgba(84, 78, 48, 0.16));
-  }
-
-  /* Lòng giấy đo trên lace-paper.webp: 14–86% ngang, 17–83% dọc */
-  .dress-card-body {
-    position: absolute;
-    top: 17%;
-    bottom: 17%;
-    left: 15%;
-    right: 15%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-
-  /* Thiệp ren: bóng bám theo alpha để viền ren trắng nổi trên nền kem */
-  .lace-card {
-    filter: drop-shadow(0 5px 10px rgba(84, 78, 48, 0.22));
-  }
-
-  .card-soft {
-    border: 1px solid var(--color-line);
-    background: rgba(255, 253, 249, 0.55);
-    padding: 1.5rem 1.25rem;
-  }
-
   /* Tấm giấy đặt dưới nội dung để mắt bám vào một khối duy nhất.
      Dùng cho form RSVP: nền giấy thật (paper-tile) + đường viền vàng kép,
      đúng bộ chất liệu đang dùng cho phong bì / thiệp ở các section khác. */
@@ -890,400 +630,9 @@
     pointer-events: none;
   }
 
-  /* ─────────── 9b. THỜI GIAN & ĐỊA ĐIỂM ─────────── */
-  /* Minh hoạ nhỏ trên đầu mỗi tiêu đề section (HeadArt) */
-  .head-art {
-    display: block;
-    width: auto;
-    max-width: 9rem;
-    /* cộng với gap của .section-head thành đúng --space-2 (R2) */
-    margin: 0 auto calc(var(--space-2) - var(--heading-gap));
-    object-fit: contain;
-    user-select: none;
-    pointer-events: none;
-  }
-
-  /* Vệt giấy in ngày và nơi tổ chức, đặt giữa lối đi của vườn lễ. Không có
-     cạnh: một vệt kem toả dần ra mép, nên chữ nổi lên mà vẫn nhìn xuyên thấy
-     lối đi phía sau. Cùng cách làm với khối chữ ở màn chào.
-     container-type để cỡ chữ bám theo bề ngang vệt giấy (cqw). */
-  .cer-plate {
-    position: relative;
-    display: flex;
-    width: min(86%, 20rem);
-    flex-direction: column;
-    align-items: center;
-    gap: 1.6cqw;
-    container-type: inline-size;
-    text-align: center;
-    color: var(--color-olive);
-    font-variant-numeric: lining-nums;
-  }
-  .cer-plate::before {
-    content: "";
-    position: absolute;
-    inset: -14% -12%;
-    background: radial-gradient(
-      82% 62% at 50% 50%,
-      rgba(250, 248, 243, 0.99),
-      rgba(250, 248, 243, 0.94) 60%,
-      rgba(250, 248, 243, 0) 100%
-    );
-  }
-  .cer-plate > * {
-    position: relative;
-  }
-
-  /* Vệt giấy hẹp hơn tấm thẻ cũ nên cỡ chữ theo cqw phải nâng lên tương ứng */
-  .cer-plate .place-card-label { font-size: 3.3cqw; }
-  .cer-plate .place-card-date { font-size: 6.8cqw; }
-  .cer-plate .place-card-venue { font-size: 7.4cqw; }
-  .cer-plate .place-card-sub { font-size: 4.3cqw; }
-  .cer-plate .place-card-rule { margin: 2cqw 0; }
-
-  .place-card-label {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 2.45cqw;
-    font-weight: 600;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    color: var(--color-gold);
-  }
-
-  .place-card-date {
-    margin: 0;
-    font-family: var(--font-date);
-    font-size: 4.5cqw;
-    letter-spacing: 0.06em;
-    line-height: 1.05;
-    white-space: nowrap;
-  }
-
-  .place-card-venue {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 5cqw;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-
-  .place-card-sub {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 3.1cqw;
-    line-height: 1.25;
-    color: var(--color-olive-soft);
-    white-space: nowrap;
-  }
-
-  /* Gạch vàng nhỏ có hình thoi ở giữa, ngăn THE DAY với THE PLACE */
-  .place-card-rule {
-    position: relative;
-    width: 34%;
-    height: 1px;
-    margin: 1.2cqw 0;
-    background: linear-gradient(to right, transparent, var(--color-gold), transparent);
-  }
-  .place-card-rule::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 1.3cqw;
-    height: 1.3cqw;
-    background: var(--color-gold);
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-
-  /* Ngày âm lịch */
-  .time-lunar {
-    margin: 0;
-    font-family: var(--font-body);
-    font-style: italic;
-    font-size: 0.875rem;
-    line-height: 1.4;
-    color: var(--color-olive-soft);
-    text-align: center;
-  }
-
-  .venue-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-1);
-    margin-top: var(--space-3);
-    text-align: center;
-  }
-
-  /* ─────────── 9c. CHƯƠNG TRÌNH ─────────── */
-  /* Mỗi mốc một hàng cao cố định — SVG đường lượn kéo giãn theo đúng khung
-     này (preserveAspectRatio none), nên hàng phải đều nhau thì dấu ✛ mới nằm
-     đúng trên đường. */
-  .agenda-track {
-    --agenda-row: 10.5rem;
-    position: relative;
-  }
-
-  .agenda-path {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .agenda-path path {
-    fill: none;
-    stroke: var(--color-olive-mute);
-    stroke-width: 1.2;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .agenda-rows {
-    position: relative;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .agenda-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 2.25rem minmax(0, 1fr);
-    align-items: center;
-    /* khoảng hở giữa chữ / minh hoạ và trục lượn (xem thang khoảng cách) */
-    column-gap: var(--space-3);
-    height: var(--agenda-row);
-  }
-
-  .agenda-event {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-
-  .agenda-row--left .agenda-event {
-    grid-column: 1;
-    grid-row: 1;
-    align-items: flex-end;
-    text-align: right;
-  }
-  .agenda-row--left .agenda-art {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: start;
-  }
-  .agenda-row--right .agenda-event {
-    grid-column: 3;
-    grid-row: 1;
-    align-items: flex-start;
-    text-align: left;
-  }
-  .agenda-row--right .agenda-art {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .agenda-node {
-    grid-column: 2;
-    grid-row: 1;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid var(--color-line);
-    border-radius: 50%;
-    background: var(--color-cream);
-  }
-
-  .agenda-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    line-height: 1.12;
-    color: var(--color-olive);
-    text-wrap: balance;
-  }
-
-  .agenda-art {
-    display: block;
-    width: auto;
-    height: 5.25rem;
-    max-width: 100%;
-    object-fit: contain;
-  }
-
-  /* Dải hoa vắt ngang ranh giới hai section */
-  .flower-divider {
-    position: relative;
-    z-index: 6;
-    height: 0;
-    pointer-events: none;
-  }
-
-  .flower-divider-art {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    width: min(92%, 34rem);
-    height: auto;
-    transform: translate(-50%, -50%);
-  }
-
-  /* ─────────── 9d. NGHỆ SĨ KHÁCH MỜI ─────────── */
-  .artist-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .artist {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  /* Nền đã tách sẵn (giữ bóng đổ mềm). Hai ảnh cùng khung tỉ lệ để tên hai
-     nghệ sĩ thẳng hàng; chân ảnh bị cắt ngang nên vuốt mờ vào giấy. */
-  .artist-photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1.95;
-    object-fit: cover;
-    object-position: top;
-    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
-  }
-
-  /* Giờ bắt đầu đêm nhạc: viên thuốc viền vàng */
-  .music-time {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 0;
-    padding: 0.55rem 1.25rem;
-    border: 1px solid var(--color-gold);
-    border-radius: 999px;
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--color-olive);
-  }
-
-  .artist-name {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 6vw, 1.75rem);
-    line-height: 1.2;
-    color: var(--color-olive);
-    white-space: nowrap;
-  }
-
-  /* ─────────── 11. HERO — VƯỜN LÂU ĐÀI, RÈM VÀ ĐÈN CHÙM ─────────── */
-  /* Không còn màn chào: trang mở thẳng vào hero. Xem đầu Hero.tsx. */
-  .sc {
-    /* Bề ngang khung — khai báo ở đây vì cả .sc-stage lẫn .sc-front-band đều
-       phải rộng đúng bằng nhau. */
-    --stage-w: min(100vw, 40rem, calc(100svh * 0.4618));
-    /* 1u = 1px của bản thiết kế gốc (khung rộng 375). Mọi kích thước của màn
-       chào tính bằng u, nên ở máy nào bố cục cũng y hệt nhau, chỉ to nhỏ
-       khác đi. Để chữ theo rem/vw còn cảnh theo khung thì hai thứ giãn theo
-       hai nhịp khác nhau, máy to lên là chữ xuống dòng và khối chữ lệch hẳn
-       khỏi khung cổng. */
-    --u: calc(var(--stage-w) / 375);
-    /* Cao hơn màn hình một quãng: cảnh vườn cần chỗ kết thúc đàng hoàng dưới
-       đáy (bãi cỏ → đài phun nước → bụi hoa tràn qua mép) thay vì bị mép
-       section cắt ngang giữa toà nhà. */
-    position: relative;
-    z-index: 1;
-    min-height: 132svh;
-    /* Xén NGANG nhưng để tràn DỌC, cùng lý do như .section. Nền giấy dùng
-       chung tấm cố định ở body::before, không vẽ riêng ở đây nữa. */
-    overflow-x: clip;
-    overflow-y: visible;
-  }
-
-  /* Camera — khung nhìn hơi đẩy tới (scale 1.08) quanh một gốc thấp hơn tâm,
-     đúng góc nhìn của hero bản cũ sau cú đẩy camera. */
-  .sc-camera {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform-origin: 50% 62%;
-    scale: 1.08;
-  }
-
-  /* Khung tỉ lệ CỐ ĐỊNH 375x812: cao bằng màn hình rồi suy ra bề ngang, nên
-     không bao giờ cắt mất bậc thềm hay vòm hoa. Màn rộng hơn khung thì hai
-     bên là nền giấy, đúng kiểu "tấm thiệp" mà .page-shell đang giữ. */
-  .sc-stage {
-    position: relative;
-    width: var(--stage-w);
-    height: calc(var(--stage-w) / 0.4618);
-  }
-
-
-  /* ══ CẢM ƠN ══
-     Hai chiếc ô xoay qua xoay lại, ngược chiều nhau. KHÔNG quay trọn vòng:
-     trên vành ô có viết "Mr." và "Mrs.", quay hết vòng thì hai chữ đó lộn
-     ngược gần như suốt. Biên rộng (±16°) và nhịp chậm đủ để vẫn thấy rõ là
-     chiếc ô đang được xoay trên tay. */
-  .ty-parasol--mr {
-    animation: ty-twirl 2.6s ease-in-out infinite alternate;
-  }
-  .ty-parasol--mrs {
-    animation: ty-twirl 3.1s ease-in-out -1.3s infinite alternate-reverse;
-  }
-
-  /* Đốm sáng ăn theo NHỊP LẮC của ô: chu kỳ 5.2s = đúng một vòng đi-về của
-     chiếc ô bên chú rể, và nó loé đúng lúc ô tới hai đầu nhịp, nên trông như
-     ánh sáng bị hất ra từ cú lắc chứ không phải một hiệu ứng rời. */
   .ty-spark {
     animation: ty-twinkle 5.2s ease-out infinite;
   }
-
-  /* Bướm vàng: chao lượn tại chỗ, cùng kiểu với bồ câu ở hero */
-  .ty-flutter {
-    animation: ty-flutter 7s ease-in-out infinite alternate;
-  }
-
-  /* ══ VƯỜN LỄ CƯỚI ══
-     Section này là phần đọc thông tin, không phải phần trình diễn: biên dao
-     động để nhỏ hơn hẳn và nhịp chậm hơn hẳn so với cảnh ở hero, đủ để cảnh
-     không chết cứng mà không kéo mắt khỏi chữ. */
-  .cer-sway {
-    transform-origin: 50% 100%;
-    animation: cer-sway 15s ease-in-out infinite alternate;
-  }
-  .cer-sway--r {
-    animation-duration: 18s;
-    animation-delay: -7s;
-  }
-
-  .cer-bloom {
-    transform-origin: bottom center;
-    animation: cer-breathe var(--cer-dur, 12s) ease-in-out var(--cer-delay, 0s) infinite alternate;
-  }
-  .cer-bloom--1 { --cer-dur: 13s; --cer-delay: -1s; }
-  .cer-bloom--2 { --cer-dur: 15s; --cer-delay: -4s; }
-  .cer-bloom--3 { --cer-dur: 11s; --cer-delay: -2s; }
-  .cer-bloom--4 { --cer-dur: 14s; --cer-delay: -6s; }
-  .cer-bloom--5 { --cer-dur: 12s; --cer-delay: -3s; }
-  .cer-bloom--6 { --cer-dur: 16s; --cer-delay: -8s; }
 
   /* ── Đàn bồ câu bay ngang lúc hero vừa hiện ──
      Mỗi con là HAI tấm chồng khít nhau trong cùng một khung: cánh giương
@@ -1296,7 +645,7 @@
     top: 0;
     left: 50%;
     z-index: 5;
-    width: var(--stage-w);
+    width: 100%;
     height: 100svh;
     translate: -50% 0;
     pointer-events: none;
@@ -1317,139 +666,6 @@
     user-select: none;
   }
 
-  /* Dải tiền cảnh — rộng đúng bằng sân khấu nhưng neo theo ĐÁY section, nên
-     bụi hoa luôn nở lên từ mép dưới cùng của cảnh. */
-  .sc-front-band {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    z-index: 2;
-    width: var(--stage-w);
-    height: 100svh;
-    translate: -50% 0;
-    pointer-events: none;
-  }
-
-  /* Nhóm hoa rủ + rèm — rộng bằng CỘT TRANG (màn hình trên điện thoại, 40rem
-     trên máy bàn) chứ không bằng sân khấu, xem chú thích trong Hero.tsx. Cao
-     bằng sân khấu nên toạ độ dọc giữ nguyên. Chặn thêm ở 1.2 lần sân khấu: rèm
-     và hoa rủ tính kích thước theo bề ngang nhóm này, để rộng bằng cả cột trang
-     máy bàn (640px) thì vạt rèm trùm xuống tận monogram và nuốt mất đèn chùm. */
-  .sc-frame {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    /* z-index BẮT BUỘC phải đặt: `translate` bên dưới tạo một stacking
-       context riêng, nên z-index của đám con bên trong chỉ còn so với nhau,
-       còn cả nhóm thì lấy z-index của chính nó. Để `auto` (=0) là toàn bộ
-       rèm và đèn chìm xuống dưới .sc-garden (z-1). */
-    z-index: 3;
-    width: min(100vw, 40rem, calc(var(--stage-w) * 1.2));
-    height: 100%;
-    translate: -50% 0;
-  }
-
-  /* Đèn chùm + quầng nến — đo theo sân khấu */
-  .sc-lamp {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .sc-layer {
-    position: absolute;
-    height: auto;
-    max-width: none;
-    user-select: none;
-    pointer-events: none;
-  }
-
-  /* Thang chiều sâu, từ xa ra gần:
-       1  khu vườn (cây xa → lâu đài → sân vườn → bồ câu)
-       2  tiền cảnh (hai bụi hoa, cặp đôi) — neo đáy section
-       3  .sc-frame — bên trong lại chia tiếp:
-            3  giàn hoa rủ → rèm (rèm đè lên hoa)
-       3  .sc-lamp — quầng nến → đèn chùm, đứng sau .sc-frame trong DOM
-     Trong cùng một bậc thì thứ tự trong DOM quyết định. */
-  /* Khu vườn nằm thấp trong khung, chừa khoảng trời phía trên cho đèn chùm
-     và khối chữ của thiệp. */
-  .sc-garden {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    translate: 0 35%;
-    scale: 1.05;
-  }
-  .sc-fg {
-    z-index: 2;
-  }
-  .sc-wisteria,
-  .sc-glow,
-  .sc-curtain,
-  .sc-chandelier {
-    z-index: 3;
-  }
-  /* Giàn hoa rủ treo từ thanh rèm, gốc lắc ở mép trên */
-  .sc-wisteria {
-    transform-origin: 50% 0%;
-  }
-  .sc-curtain {
-    filter: drop-shadow(0 6px 12px rgba(84, 78, 48, 0.12));
-  }
-  .sc-chandelier {
-    transform-origin: 50% 0%;
-    filter: drop-shadow(0 4px 10px rgba(84, 78, 48, 0.18));
-  }
-
-  /* Quầng sáng ấm quanh năm ngọn nến của đèn chùm. Nằm SAU đèn: đặt trước
-     thì phủ một lớp vàng đục lên pha lê. Toạ độ ăn theo đèn (32% bề ngang,
-     tâm 50%, đỉnh -2% khung) — dải nến ở khoảng 55% chiều cao ảnh đèn. */
-  .sc-glow {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--stage-w) * 0.215);
-    width: calc(var(--stage-w) * 0.78);
-    aspect-ratio: 1.5;
-    translate: -50% -50%;
-    border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      rgba(255, 220, 150, 0.8),
-      rgba(255, 226, 168, 0.32) 45%,
-      rgba(255, 226, 168, 0) 100%
-    );
-    pointer-events: none;
-  }
-  .sc-dove {
-    z-index: 2;
-  }
-
-  /* Cặp đôi đứng trên BÃI CỎ phía trước đài phun nước — bồn nước chiếm phần
-     TRÊN của lớp sân vườn, đặt cao hơn một chút là thành đứng trên mặt nước. */
-  /* Cặp đôi đứng trên BÃI CỎ phía trước đài phun nước. Section cao hơn màn
-     hình nên bãi cỏ giờ có chỗ thật, không còn bị dồn xuống mép như trước —
-     đủ rộng để hai người to lên mà vẫn đứng trên nền xanh. */
-  .sc-couple {
-    position: absolute;
-    z-index: 2;
-    left: 43%;
-    bottom: 16%;
-    width: 17%;
-    height: auto;
-    max-width: none;
-    user-select: none;
-    pointer-events: none;
-  }
-
-  .sc-fg {
-    transform-origin: bottom center;
-  }
-  .sc-fg--l { --bloom-tilt: -7deg; }
-  .sc-fg--r { --bloom-tilt: 7deg; }
-  .sc-fg--cl { --bloom-tilt: -4deg; }
-  .sc-fg--cr { --bloom-tilt: 4deg; }
-
   /* ── Thiệp ── */
   /* Khối chữ của thiệp tính TẤT CẢ bằng --u, không dùng thang rem chung của
      site. Cảnh vườn co theo khung sân khấu, nên nếu chữ giữ nguyên px thì
@@ -1463,7 +679,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: calc(var(--u) * 154) calc(var(--u) * 40) 0;
+    padding: calc(var(--u) * 146) calc(var(--u) * 40) 0;
     text-align: center;
   }
 
@@ -1482,7 +698,7 @@
     max-width: calc(var(--u) * 304);
     margin-top: calc(var(--u) * 12);
   }
-  .sc-row--name { margin-top: calc(var(--u) * 40); }
+  .sc-row--name { margin-top: calc(var(--u) * 30); }
   /* Dấu nối giữa hai dòng tên cần nhiều khoảng thở hơn bản thân nó: tên có
      dấu cả trên lẫn dưới (Nhật / Thùy) tràn ra ngoài line-box của .display-1,
      8u là dấu chạm vào chữ. */
@@ -1697,150 +913,7 @@
     }
   }
 
-  /* ─────────── 11c. THỜI GIAN — VƯỜN LỄ CƯỚI ─────────── */
-  .cer {
-    isolation: isolate;
-  }
-
-  /* Cảnh giữ nguyên BỐ CỤC GỐC của bộ element — nhà vòm giữa, lối đi dẫn lên,
-     ghế hai bên — nên chỉ nhỉnh hơn section một chút để hai hàng ghế chạm mép
-     chứ không phóng to tới mức cắt mất lối đi. aspect-ratio giữ đúng canvas
-     1108x1420 để 14 lớp khít nhau. */
-  .cer-scene {
-    position: absolute;
-    left: 50%;
-    /* Ngọn cây bách cách mép trên cảnh 22.6%, nên muốn nó lên sát dải phân
-       cách của tiêu đề thì cảnh phải đặt cao hơn tưởng khá nhiều.
-
-       Bề ngang 196% nghe to, nhưng đó là con số BẮT BUỘC: khung chữ phải nằm
-       dưới nhà vòm (kết thúc ở 64.2% chiều cao cảnh) mà vẫn trọn trong cảnh,
-       tức cảnh phải cao ít nhất bằng khung chia cho 0.358. Nhỏ hơn là khung
-       thò xuống dưới mép cảnh, nằm chơ vơ trên giấy trắng. */
-    top: 2rem;
-    z-index: 0;
-    width: 196%;
-    aspect-ratio: 1108 / 1420;
-    translate: -50% 0;
-    pointer-events: none;
-  }
-
-  .cer-layer {
-    position: absolute;
-    height: auto;
-    max-width: none;
-    user-select: none;
-  }
-
-  /* Không hỗ trợ scroll timeline thì cảnh hiện đủ ngay — xem @supports cuối
-     file. Ẩn CẢ NHÓM chứ không ẩn từng lớp: 14 lớp này đã căn sẵn trên cùng
-     một canvas, cho mỗi lớp một nhịp hiện riêng thì giữa chừng chúng lệch độ
-     mờ và lệch cả vị trí, lúc đó lớp cỏ hở ra sau nhà vòm. */
-  @supports (animation-timeline: view()) {
-    .cer-scene {
-      opacity: 0;
-    }
-  }
-
-  .cer-content {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* MỘT tấm khung chứa toàn bộ chữ, cùng kiểu với khối chữ màn chào: vệt kem
-     toả dần không có cạnh, thêm nét chỉ vàng chạy quanh. Gom hết vào một
-     khung vì nếu rải thành nhiều khối rời trên cảnh thì dòng dài như địa chỉ
-     sẽ tràn ra ngoài vùng sáng và chìm vào đám ghế phía sau. */
-  .cer-plate {
-    position: relative;
-    display: flex;
-    width: min(88%, 21rem);
-    margin: 22rem auto 0;
-    flex-direction: column;
-    align-items: center;
-    padding: var(--space-3) var(--space-3);
-    container-type: inline-size;
-    text-align: center;
-    color: var(--color-olive);
-    font-variant-numeric: lining-nums;
-  }
-  .cer-plate > * {
-    position: relative;
-  }
-
-  .cer-plate-line {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  /* Nền và nét viền dùng CHUNG một path: nền phủ đều một độ mờ duy nhất và
-     kết thúc đúng tại nét vàng. Bản cũ dùng gradient toả tròn nên giữa khung
-     đặc còn bốn mép nhạt dần — nhìn loang lổ, không ra một tấm thẻ. */
-  .cer-plate-line path {
-    fill: rgba(250, 248, 243, 0.9);
-    stroke: var(--color-gold);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.75;
-  }
-
-  /* Khung hẹp hơn tấm thẻ cũ nên cỡ chữ theo cqw phải nâng lên tương ứng */
-  .cer-plate .place-card-label { margin-top: 0.2rem; font-size: 3.3cqw; }
-  .cer-plate .place-card-date { font-size: 6.8cqw; }
-  .cer-plate .place-card-venue { font-size: 7.4cqw; }
-  .cer-plate .place-card-sub { font-size: 4.3cqw; }
-  .cer-plate .place-card-rule { margin: 1.6cqw 0 0.4rem; }
-
-  .cer-address {
-    margin: var(--space-2) 0 0;
-    font-family: var(--font-body);
-    font-size: 4.2cqw;
-    line-height: 1.5;
-    text-wrap: balance;
-  }
-  .cer-plate .time-lunar {
-    margin-top: 0.3rem;
-    font-size: 3.9cqw;
-  }
-  .cer-map {
-    margin-top: var(--space-3);
-  }
-
-  /* ─────────── 12. CẢM ƠN — CẶP ĐÔI DƯỚI HAI CHIẾC Ô ─────────── */
-  .ty-couple {
-    position: relative;
-    width: min(42vw, 11rem);
-    margin-inline: auto;
-  }
-
-  .ty-couple-art {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Hai chiếc ô che đúng chỗ đầu hai người, gốc xoay đặt ở TÂM VÀNH ô (50%
-     50%) nên nó quay tại chỗ chứ không văng đi. */
-  .ty-parasol {
-    position: absolute;
-    height: auto;
-    max-width: none;
-    user-select: none;
-    pointer-events: none;
-  }
-  .ty-parasol--mr {
-    top: -2%;
-    left: -15%;
-    width: 72%;
-  }
-  .ty-parasol--mrs {
-    top: 19%;
-    right: -15%;
-    width: 72%;
-  }
-
-  /* Đốm lấp lánh quanh vành ô. Dựng thành hình SAO bốn cánh bằng clip-path
+  /* Đốm lấp lánh quanh hộp nhạc. Dựng thành hình SAO bốn cánh bằng clip-path
      chứ không để tròn: một chấm tròn nhạt đặt trên nền giấy kem thì gần như
      không nhìn thấy gì. Quầng sáng vàng quanh nó là box-shadow. */
   .ty-spark {
@@ -1853,6 +926,459 @@
     box-shadow: 0 0 10px 3px rgba(196, 162, 86, 0.45);
     opacity: 0;
     pointer-events: none;
+  }
+
+  /* ─────────── 3b. TRANH COMO — NỀN LIỀN MẠCH ───────────
+     Cả trang là MỘT bức tranh dọc. Mỗi section (.pane) là một khung 9:16 của
+     tranh, cao theo bề ngang trang chứ không theo màn hình, nên chữ luôn rơi
+     đúng khoảng trống mà tranh chừa sẵn. Mọi số đo tính bằng --u (1u = 1px ở
+     bề ngang 375); section tiêu chuẩn cao 666.67u. */
+  .pane {
+    position: relative;
+    isolation: isolate;
+    height: calc(var(--page-w) * 16 / 9);
+    /* `clip` chứ không `hidden`: hidden biến khung thành scroll container
+       riêng và làm hỏng animation-timeline: view(). Dọc thì để tràn, vì lát
+       tranh gối lên lát sau. */
+    overflow-x: clip;
+    overflow-y: visible;
+    --color-olive-soft: #5f5a3e;
+  }
+  /* Chữ trên mặt hồ và trên trời xanh: mực sẫm hơn cho đủ tương phản */
+  .pane--ink {
+    --color-olive: #2b3325;
+    --color-olive-soft: #333c2d;
+  }
+  .pane--ink .section-divider {
+    filter: brightness(0.35);
+    opacity: 0.8;
+  }
+
+  .pane-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pane-ornament {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .pane-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: calc(var(--u) * 40);
+    text-align: center;
+  }
+
+  /* Thang chữ chung cho các section, theo --u để không lệch khỏi tranh */
+  .pane-body .section-head {
+    gap: calc(var(--u) * 11);
+    padding-bottom: 0;
+  }
+  .pane-body .eyebrow {
+    font-size: calc(var(--u) * 11);
+    letter-spacing: 0.26em;
+    font-weight: 600;
+  }
+  .pane-body .eyebrow--tight {
+    font-size: calc(var(--u) * 10);
+    letter-spacing: 0.16em;
+  }
+  .pane-body .display-2 {
+    font-size: calc(var(--u) * 33);
+    white-space: nowrap;
+  }
+  .pane-body .body-text {
+    font-size: calc(var(--u) * 14.5);
+    line-height: 1.6;
+  }
+  .pane-body .quote {
+    font-size: calc(var(--u) * 14.5);
+    line-height: 1.6;
+  }
+  .pane-body .section-divider {
+    max-width: calc(var(--u) * 180);
+  }
+
+  /* ── 2. Biệt thự bên hồ: chữ trên mặt nước ── */
+  .pane--time-venue .pane-body {
+    padding-top: calc(var(--u) * 206);
+  }
+  .tv-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 6);
+    font-variant-numeric: lining-nums;
+  }
+  .section-head + .tv-block {
+    margin-top: calc(var(--u) * 14);
+  }
+  .tv-label,
+  .tv-date,
+  .tv-venue,
+  .tv-sub,
+  .tv-lunar {
+    margin: 0;
+    color: var(--color-olive);
+  }
+  .tv-label {
+    font-size: calc(var(--u) * 10.5);
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .tv-date {
+    font-family: var(--font-date);
+    font-size: calc(var(--u) * 25);
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .tv-venue {
+    font-family: var(--font-display);
+    font-size: calc(var(--u) * 27);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .tv-sub {
+    font-size: calc(var(--u) * 15);
+    line-height: 1.4;
+  }
+  .tv-lunar {
+    font-size: calc(var(--u) * 13.5);
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .tv-rule {
+    width: calc(var(--u) * 120);
+    height: 1px;
+    margin-block: calc(var(--u) * 12);
+    background: linear-gradient(to right, transparent, var(--color-olive), transparent);
+    opacity: 0.55;
+  }
+  .tv-map {
+    margin-top: calc(var(--u) * 12);
+  }
+
+  /* ── 3. Loggia: chương trình trên khoảng trời trong vòm ── */
+  .pane--agenda .pane-body {
+    display: block;
+    padding-top: calc(var(--u) * 128);
+  }
+  .pane--agenda .display-2 {
+    font-size: calc(var(--u) * 29);
+  }
+  .agenda-track {
+    --agenda-row: calc(var(--u) * 72);
+    position: relative;
+    margin-top: calc(var(--u) * 12);
+  }
+  .agenda-path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .agenda-path path {
+    fill: none;
+    stroke: var(--color-ivory);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .agenda-rows {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .agenda-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 26) minmax(0, 1fr);
+    align-items: center;
+    column-gap: calc(var(--u) * 12);
+    height: var(--agenda-row);
+  }
+  .agenda-event {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 3);
+    grid-row: 1;
+  }
+  .agenda-art {
+    grid-row: 1;
+    display: block;
+    width: auto;
+    height: calc(var(--u) * 62);
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .agenda-row--left .agenda-event { grid-column: 1; align-items: flex-end; text-align: right; }
+  .agenda-row--left .agenda-art { grid-column: 3; justify-self: start; }
+  .agenda-row--right .agenda-event { grid-column: 3; align-items: flex-start; text-align: left; }
+  .agenda-row--right .agenda-art { grid-column: 1; justify-self: end; }
+  .agenda-node {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: calc(var(--u) * 26);
+    height: calc(var(--u) * 26);
+    border-radius: 50%;
+    background: var(--color-ivory);
+  }
+  .agenda-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: calc(var(--u) * 17.5);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--color-olive);
+    text-wrap: balance;
+  }
+  .agenda-event .date-text--xs {
+    margin: 0;
+    font-size: calc(var(--u) * 15.5);
+  }
+  .agenda-event .body-text {
+    font-size: calc(var(--u) * 13.5);
+    line-height: 1.35;
+  }
+
+  /* ── 4. Lối đi trong vườn: hai ca sĩ đứng trên lối ──
+     Lối đi hẹp dần về phía xa, nên chữ càng lên cao càng phải gọn. */
+  .pane--artists .pane-body {
+    padding-top: calc(var(--u) * 140);
+  }
+  .pane--artists .section-head .eyebrow {
+    font-size: calc(var(--u) * 10);
+    letter-spacing: 0.12em;
+  }
+  .pane--artists .display-2 {
+    font-size: calc(var(--u) * 27);
+  }
+  .pane--artists .section-divider {
+    max-width: calc(var(--u) * 140);
+  }
+  .artist-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 10);
+    width: calc(var(--u) * 216);
+    margin-top: calc(var(--u) * 10);
+  }
+  .artist-intro .body-text {
+    font-size: calc(var(--u) * 13.5);
+    line-height: 1.5;
+  }
+  .music-time {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * 8);
+    margin: 0;
+    padding: calc(var(--u) * 6) calc(var(--u) * 16);
+    border: 1px solid var(--color-gold);
+    border-radius: 999px;
+    font-size: calc(var(--u) * 11);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-olive);
+  }
+  .artist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, calc(var(--u) * 112));
+    gap: calc(var(--u) * 12);
+    margin: calc(var(--u) * 10) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .artist {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .artist-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.86;
+    object-fit: cover;
+    object-position: top;
+    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  }
+  .artist-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: calc(var(--u) * 17);
+    line-height: 1.25;
+    color: var(--color-olive);
+    white-space: nowrap;
+  }
+  .artist .eyebrow {
+    white-space: nowrap;
+  }
+
+  /* ── 5. Vòm lễ đường: bảng màu trên tấm rèm trắng ── */
+  .pane--dresscode .pane-body {
+    padding-top: calc(var(--u) * 104);
+    padding-inline: calc(var(--u) * 58);
+  }
+  .dress-note {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 8);
+    margin-top: calc(var(--u) * 18);
+  }
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, calc(var(--u) * 46));
+    gap: calc(var(--u) * 16) calc(var(--u) * 14);
+    margin: calc(var(--u) * 26) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .swatch-dot {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-gold);
+    border-radius: 50%;
+  }
+
+  /* ── 6. Bàn tiệc: hồi âm ──
+     Section DUY NHẤT cao theo nội dung: form dài ra khi khách đi cùng nhiều
+     người. Lát tranh ở đây chỉ là giấy trơn nên kéo dãn theo chiều dọc không
+     ai thấy, hai mép vẫn khớp hai lát bên cạnh. Bàn tiệc bám đáy section, phần
+     xa lẩn sau tấm giấy của form. */
+  .pane--rsvp {
+    height: auto;
+  }
+  .pane--rsvp .pane-bg {
+    height: calc(100% + 2px);
+  }
+  .pane--rsvp .pane-body {
+    display: block;
+    padding: calc(var(--u) * 128) calc(var(--u) * 28) calc(var(--u) * 300);
+  }
+  .pane--rsvp .section-head {
+    padding-bottom: calc(var(--u) * 22);
+  }
+  .rsvp-flowers {
+    left: calc(var(--u) * -22);
+    top: calc(var(--u) * -46);
+    width: calc(var(--u) * 415);
+    transform-origin: 50% 0;
+  }
+  .rsvp-table {
+    left: calc(var(--u) * -92);
+    bottom: calc(var(--u) * 6);
+    width: calc(var(--u) * 366);
+  }
+
+  /* ── 7. Hoàng hôn trên hồ: lời cảm ơn ── */
+  .pane--thank-you .pane-body {
+    padding-top: calc(var(--u) * 112);
+  }
+  .ty-ribbon {
+    left: calc(var(--u) * 3.5);
+    top: calc(var(--u) * 24);
+    width: calc(var(--u) * 368);
+  }
+  .ty-box {
+    position: relative;
+    width: calc(var(--u) * 184);
+    margin-block: calc(var(--u) * 14) calc(var(--u) * 12);
+  }
+  .ty-box-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ─────────── 11. HERO ─────────── */
+  /* Lát đầu của tranh cộng thêm 660px trời ở trên: (1920 + 660) / 1080. */
+  .sc {
+    height: calc(var(--page-w) * 2580 / 1080);
+    /* Màn chào và nút nhạc là position: fixed nằm TRONG hero: hero phải đứng
+       trên các section sau thì chúng mới không bị tranh che mất. */
+    z-index: 1;
+  }
+
+  .sc-wisteria {
+    left: calc(var(--u) * -31);
+    top: calc(var(--u) * -57);
+    width: calc(var(--u) * 437);
+    transform-origin: 50% 0%;
+  }
+  .sc-curtain {
+    top: calc(var(--u) * -49);
+    width: calc(var(--u) * 267);
+    filter: drop-shadow(0 6px 12px rgba(84, 78, 48, 0.12));
+  }
+  .sc-curtain--l { left: calc(var(--u) * -64); }
+  .sc-curtain--r { right: calc(var(--u) * -64); }
+  .sc-chandelier {
+    left: calc(var(--u) * 122.5);
+    top: calc(var(--u) * -57);
+    width: calc(var(--u) * 130);
+    transform-origin: 50% 0%;
+    filter: drop-shadow(0 4px 10px rgba(84, 78, 48, 0.18));
+  }
+  /* Quầng sáng ấm quanh dải nến, nằm SAU đèn: đặt trước thì phủ một lớp vàng
+     đục lên pha lê. */
+  .sc-glow {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--u) * 47);
+    width: calc(var(--u) * 316);
+    aspect-ratio: 1.5;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 220, 150, 0.8),
+      rgba(255, 226, 168, 0.32) 45%,
+      rgba(255, 226, 168, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Hai chú bồ câu quanh mái lâu đài, đúng chỗ của chúng trong tranh gốc */
+  .sc-dove--a {
+    left: calc(var(--u) * 38);
+    top: calc(var(--u) * 522);
+    width: calc(var(--u) * 46);
+  }
+  .sc-dove--b {
+    left: calc(var(--u) * 255.5);
+    top: calc(var(--u) * 547);
+    width: calc(var(--u) * 61);
+  }
+  /* Cặp đôi đi trên lối sỏi trước đài phun nước */
+  .sc-couple {
+    left: calc(var(--u) * 166);
+    bottom: calc(var(--u) * 12);
+    width: calc(var(--u) * 46);
   }
 
   /* ─────────── 10. ANIMATION ─────────── */
@@ -1888,7 +1414,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* Tắt chuyển động thì hero đứng yên, nhưng tiền cảnh vẫn phải hiện ra. */
-  .sc-fg,
   .sc-couple {
     opacity: 1;
   }
@@ -1955,18 +1480,6 @@
   }
 
   /* ══ HERO DỰNG LÊN ══ khu vườn → hoa rủ buông → rèm buông → đèn thả xuống */
-  .sc-stage {
-    animation: sc-stage-in 1.6s var(--ease-soft) both;
-  }
-
-  .sc-g1,
-  .sc-g2,
-  .sc-g3 {
-    animation: sc-plane-in 1.5s var(--ease-soft) both;
-  }
-  .sc-g1 { animation-delay: 0.1s; }
-  .sc-g2 { animation-delay: 0.26s; }
-  .sc-g3 { animation-delay: 0.42s; }
 
   /* Rèm buông xuống từ thanh treo rồi đung đưa rất khẽ */
   .sc-curtain {
@@ -2012,16 +1525,11 @@
   }
   .sc-dove--a { --dove-delay: 0.9s; }
   .sc-dove--b { --dove-delay: 1.05s; }
-  .sc-dove--c { --dove-delay: 1.2s; }
 
   /* Tiền cảnh dựng lên từ mép dưới. Trình duyệt hỗ trợ scroll timeline thì
      luật trong @supports bên dưới thay bằng bản nở theo CUỘN. */
-  .sc-fg,
   .sc-couple {
     opacity: 0;
-  }
-  .sc-fg {
-    animation: bloom-open 1.9s cubic-bezier(0.2, 0.9, 0.3, 1) 1.2s both;
   }
   .sc-couple {
     animation: sc-front-in 2s var(--ease-soft) 1.6s both;
@@ -2045,38 +1553,6 @@
   .sc-bird--3 { --fly-delay: 1.75s; --fly-dur: 2.8s; --flap: 0.28s; --fly-rise: -21vh; }
   .sc-bird--4 { --fly-delay: 2s; --fly-dur: 3.6s; --flap: 0.42s; --fly-rise: -8vh; }
   .sc-bird--5 { --fly-delay: 1.45s; --fly-dur: 3s; --flap: 0.3s; --fly-rise: -18vh; }
-
-
-  /* Bồ câu lơ lửng */
-  .motion-float {
-    animation: motion-float 6s ease-in-out infinite alternate;
-  }
-
-  /* Cô dâu chú rể nhún nhẹ như đang bước trên lối đi */
-  .motion-stroll {
-    animation: motion-stroll 1.4s ease-in-out infinite alternate;
-  }
-
-  /* Hoa rum RSVP đung đưa quanh gốc thân ở góc dưới trái */
-  .motion-sway {
-    transform-origin: 12% 100%;
-    animation: motion-sway 7s ease-in-out infinite alternate;
-  }
-
-  /* Dải bụi hoa chân section Cảm ơn: gió lướt ngang, hai lớp lệch nhịp.
-     Dải rộng hơn section nhiều nên dịch ngang không lộ mép. */
-  .motion-breeze {
-    animation: motion-breeze 8s ease-in-out infinite alternate;
-  }
-  .motion-breeze--slow {
-    animation-duration: 11s;
-    animation-delay: -3s;
-  }
-
-  /* Xe hoa lăn nhẹ */
-  .motion-roll {
-    animation: motion-roll 3.2s ease-in-out infinite alternate;
-  }
 
   /* Ô màu dresscode nảy lên lần lượt */
   .reveal .swatch-dot {
@@ -2109,41 +1585,10 @@
   /* Hiệu ứng gắn theo vị trí cuộn — trình duyệt chưa hỗ trợ thì phần tử đứng
      yên ở trạng thái cuối, không mất gì. */
   @supports (animation-timeline: view()) {
-    /* ── Vườn lễ hiện theo CUỘN ──
-       Cả cảnh hiện như MỘT khối. Bản trước cho từng lớp một khoảng cuộn
-       riêng để dựng dần từ xa ra gần, nhưng bộ này đã căn sẵn chung canvas:
-       giữa chừng lớp này đậm hơn lớp kia và dịch khác nhau vài pixel, đủ để
-       lối đi hở ra trước nhà vòm. Chuyển động riêng của từng lớp (cây
-       nghiêng, hoa thở) vẫn giữ, vì biên rất nhỏ và không phá bố cục. */
-    .cer-scene {
-      animation: cer-scene-in linear both;
-      animation-timeline: view();
-      /* `cover` chứ không `entry`: khối này CAO HƠN màn hình nên nó không bao
-         giờ "vào hẳn" được, pha entry vì thế kẹt ở 0 và cảnh không bao giờ
-         hiện ra. */
-      animation-range: cover 0% cover 16%;
-    }
-
-    /* ── Nở theo CUỘN ──
-       Bụi hoa tiền cảnh và cặp đôi gắn tiến trình vào vị trí cuộn chứ không
-       vào đồng hồ: kéo tới đâu hoa bung tới đó. Luật ở trên (theo đồng hồ)
-       là đường lùi cho trình duyệt chưa hỗ trợ scroll timeline. */
-    .sc-fg {
-      animation: bloom-scroll linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 98%;
-    }
     .sc-couple {
       animation: sc-front-scroll linear both;
       animation-timeline: view();
       animation-range: entry 18% entry 92%;
-    }
-
-    /* Ruy băng được "trải" từ trái sang phải khi cuộn tới */
-    .section-hem > .hem-ribbon {
-      animation: motion-unfurl linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
     }
 
     /* Đường nối giữa các mốc chương trình vẽ dần theo cuộn */
@@ -2162,34 +1607,6 @@
     }
   }
 }
-
-/* Gộp skew + scale vào một transform: để `scale` rời đứng chung khung hình với
-   `transform` thì bộ tối ưu CSS lúc build lặng lẽ bỏ mất `scale`. Cả hai phép
-   đều giữ nguyên điểm gốc (góc neo), nên mép cắt vẫn kín. */
-@keyframes motion-float {
-  from { translate: 0 0; }
-  to { translate: 0 -9px; }
-}
-@keyframes motion-stroll {
-  from { translate: 0 0; }
-  to { translate: 0 -1.5px; }
-}
-@keyframes motion-sway {
-  from { rotate: -1.4deg; }
-  to { rotate: 1.4deg; }
-}
-@keyframes motion-breeze {
-  from { translate: -6px 0; }
-  to { translate: 6px 0; }
-}
-@keyframes motion-roll {
-  from { translate: -3px 0; rotate: -0.4deg; }
-  to { translate: 3px 0; rotate: 0.4deg; }
-}
-@keyframes motion-unfurl {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
 @keyframes motion-reveal-down {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -2198,36 +1615,10 @@
   from { rotate: -90deg; opacity: 0; }
   to { rotate: 0deg; opacity: 1; }
 }
-
-/* ── Hero: khu vườn, rèm, đèn chùm, tiền cảnh hiện lên ── */
-
-/* Hoa NỞ: co lại ở gốc, bung ra, vượt qua cỡ thật một nhịp rồi lắng về 1. */
-@keyframes bloom-open {
-  0% { opacity: 0; scale: 0.4; rotate: var(--bloom-tilt, -6deg); }
-  45% { opacity: 1; }
-  72% { scale: 1.08; rotate: calc(var(--bloom-tilt, -6deg) * -0.18); }
-  100% { opacity: 1; scale: 1; rotate: 0deg; }
-}
-/* …rồi lắc lư. Biên đủ rộng để nhìn thấy rõ, kèm một nhịp phình rất nhẹ cho
-   giống cả bụi hoa đang hứng gió chứ không phải một tấm ảnh bị xoay. */
-/* Bản nở dành riêng cho scroll timeline: không có nhịp vượt quá cỡ, bắt đầu
-   từ 0.78 chứ không phải 0.4, và mở hết độ trong suốt sớm. Chuỗi nở theo đồng
-   hồ ở trên thì cú nảy làm nó sống động; nhưng khi người xem tự kéo tiến
-   trình bằng ngón tay, đúng cú nảy đó hoá ra giật. */
-@keyframes bloom-scroll {
-  0% { opacity: 0; scale: 0.78; rotate: var(--bloom-tilt, -6deg); }
-  48% { opacity: 1; }
-  100% { opacity: 1; scale: 1; rotate: 0deg; }
-}
 @keyframes sc-front-scroll {
   0% { opacity: 0; translate: 0 9%; scale: 1.02; }
   55% { opacity: 1; }
   100% { opacity: 1; translate: 0 0; scale: 1; }
-}
-
-@keyframes sc-stage-in {
-  from { opacity: 0; scale: 1.05; }
-  to { opacity: 1; scale: 1; }
 }
 @keyframes sc-plane-in {
   from { opacity: 0; translate: 0 7%; scale: 1.04; }
@@ -2299,21 +1690,6 @@
   82% { opacity: 1; }
   100% { opacity: 0; translate: 155vw var(--fly-rise); rotate: 3deg; }
 }
-
-/* Parallax dùng chung: --drift dương là tụt lại sau trang, âm là vượt lên. */
-/* Cả cảnh vườn lễ hiện lên như một khối khi cuộn tới.
-   CHỈ động vào opacity: .cer-scene đang dùng `translate: -50% 0` để căn giữa,
-   đụng vào translate ở đây là ghi đè mất và cả cảnh lệch hẳn sang phải. */
-@keyframes cer-scene-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Cảm ơn: ô quay, đốm lấp lánh, bướm chao lượn */
-@keyframes ty-twirl {
-  from { rotate: -26deg; }
-  to { rotate: 26deg; }
-}
 /* Hai lần loé trong một chu kỳ, rơi vào hai đầu nhịp lắc */
 @keyframes ty-twinkle {
   0% { opacity: 0; scale: 0.3; rotate: 0deg; }
@@ -2322,20 +1698,6 @@
   50% { opacity: 0; scale: 0.3; rotate: 45deg; }
   56% { opacity: 0.9; scale: 1; }
   72%, 100% { opacity: 0; scale: 0.5; rotate: 90deg; }
-}
-@keyframes ty-flutter {
-  from { translate: 0 0; rotate: -1.6deg; }
-  to { translate: 10px -14px; rotate: 1.6deg; }
-}
-
-/* Vườn lễ cưới: hai cây lá nghiêng rất khẽ, các cụm hoa thở nhẹ */
-@keyframes cer-sway {
-  from { rotate: -0.7deg; }
-  to { rotate: 0.7deg; }
-}
-@keyframes cer-breathe {
-  from { rotate: -0.9deg; scale: 1; }
-  to { rotate: 0.9deg; scale: 1.015; }
 }
 
 /* ── Vệt sáng trên tên ──
