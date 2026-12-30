@@ -1317,6 +1317,13 @@
        trên các section sau thì chúng mới không bị tranh che mất. */
     z-index: 1;
   }
+  /* Vườn dưới hồ phun nước được giãn dài thêm 140px (ở bề ngang 1080) và phủ
+     xuống ngọn cây đầu tranh biệt thự, để dưới chân đàn piano có khoảng thở.
+     Mép dưới tan dần cho ngọn cây hiện ra mềm, không lộ đường cắt. */
+  .sc > .pane-bg {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u) * 26), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u) * 26), transparent);
+  }
 
   .sc-curtain {
     top: calc(var(--u) * -148);
