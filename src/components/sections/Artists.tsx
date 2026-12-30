@@ -2,6 +2,7 @@ import { Divider } from "@/components/Divider";
 import { Pane } from "@/components/Pane";
 import { Reveal } from "@/components/Reveal";
 import { AGENDA, MUSIC } from "@/lib/content";
+import { keepTogether } from "@/lib/keepTogether";
 
 /** Đêm nhạc — chữ đặt trên lối đi giữa vườn, để trống phần còn lại của cảnh. */
 export function Artists() {
@@ -22,7 +23,7 @@ export function Artists() {
           <span aria-hidden>·</span>
           <span>{party.title}</span>
         </p>
-        <p className="body-text text-balance">{MUSIC.body}</p>
+        <p className="body-text text-balance">{keepTogether(MUSIC.body)}</p>
       </Reveal>
     </Pane>
   );

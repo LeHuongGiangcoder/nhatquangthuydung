@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { SwanIntro } from "@/components/SwanIntro";
 import { ART } from "@/lib/layers";
 import { COUPLE, HERO } from "@/lib/content";
+import { keepTogether } from "@/lib/keepTogether";
 
 type HeroProps = {
   /** Tên khách lấy từ link riêng; bỏ trống thì dùng lời chào chung. */
@@ -223,7 +224,7 @@ export function Hero({ guestName, preview = false }: HeroProps = {}) {
         </Reveal>
 
         <Reveal delay={2} className="sc-row sc-row--invite" when={live}>
-          <p className="invite-line">{HERO.invite}</p>
+          <p className="invite-line">{keepTogether(HERO.invite)}</p>
         </Reveal>
 
         <Reveal delay={3} className="sc-row sc-row--name" when={live}>
