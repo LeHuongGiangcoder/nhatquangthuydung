@@ -169,8 +169,8 @@ export const CEREMONY = {
  * Lát 01 có thêm 660px trời phía trên (đỉnh tranh lật gương) cho rèm, đèn và chữ.
  */
 const COMO = {
-  "como-chateau": { src: "/floral/01-chateau.webp", w: 1080, h: 2604 },
-  "como-lake": { src: "/floral/02-lake.webp", w: 1080, h: 1944 },
+  "como-chateau": { src: "/floral/01-chateau-v2.webp", w: 1080, h: 2604 },
+  "como-lake": { src: "/floral/02-lake-v2.webp", w: 1080, h: 2034 },
   "como-loggia": { src: "/floral/03-loggia.webp", w: 1080, h: 1944 },
   "como-garden": { src: "/floral/04-garden.webp", w: 1080, h: 1944 },
   "como-arch": { src: "/floral/05-arch.webp", w: 1080, h: 1944 },

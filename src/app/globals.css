@@ -993,9 +993,16 @@
     max-width: calc(var(--u) * 180);
   }
 
-  /* ── 2. Biệt thự bên hồ: chữ trên mặt nước ── */
+  /* ── 2. Biệt thự bên hồ: chữ trên mặt nước ──
+     Đầu tranh có thêm dải sương 31.25u (90px ở bề ngang 1080) để biệt thự
+     không dí sát chân đàn piano của hero. Khung cao thêm đúng chừng ấy nên
+     mép dưới vẫn khớp lát sau; chữ và thuyền dời xuống theo. */
+  .pane--time-venue {
+    --tv-mist: calc(var(--u) * 31.25);
+    height: calc(var(--page-w) * 16 / 9 + var(--tv-mist));
+  }
   .pane--time-venue .pane-body {
-    padding-top: calc(var(--u) * 249);
+    padding-top: calc(var(--u) * 249 + var(--tv-mist));
     padding-inline: calc(var(--u) * 30);
   }
   .tv-block {
@@ -1057,7 +1064,7 @@
   .tv-boat {
     position: absolute;
     left: 50%;
-    top: calc(var(--u) * 176);
+    top: calc(var(--u) * 176 + var(--tv-mist));
     z-index: 1;
     width: calc(var(--u) * 216);
     aspect-ratio: 1000 / 278;
