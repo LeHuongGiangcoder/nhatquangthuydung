@@ -1380,6 +1380,22 @@
     width: calc(var(--u) * 61);
   }
   /* Chú rể đánh đàn trên lối sỏi trước đài phun nước */
+  /* Khung nước của đài phun (HeroFountain): vị trí đặt inline theo tranh */
+  .sc-fountain {
+    position: absolute;
+    pointer-events: none;
+  }
+  .sc-fountain canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .sc-fountain-rim {
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: 2px;
+  }
   .sc-piano {
     position: absolute;
     left: calc(var(--u) * 136);

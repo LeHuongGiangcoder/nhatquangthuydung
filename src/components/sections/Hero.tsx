@@ -6,6 +6,7 @@ import { Amp } from "@/components/Amp";
 import { Backdrop, Ornament } from "@/components/Pane";
 import { Reveal } from "@/components/Reveal";
 import { SwanIntro } from "@/components/SwanIntro";
+import { HeroFountain } from "@/components/HeroFountain";
 import { ART } from "@/lib/layers";
 import { COUPLE, HERO } from "@/lib/content";
 import { keepTogether } from "@/lib/keepTogether";
@@ -131,6 +132,7 @@ export function Hero({ guestName, preview = false }: HeroProps = {}) {
         onPlay={() => setPlaying(true)}
       />
       <Backdrop id="como-chateau" eager />
+      <HeroFountain ready={live} />
       <Ornament id="como-dove-left" cls="sc-dove sc-dove--a" />
       <Ornament id="como-dove-right" cls="sc-dove sc-dove--b" />
 
