@@ -1155,8 +1155,11 @@
 
   /* ── 4. Lối đi trong vườn: lời mời đêm nhạc ──
      Lối đi hẹp dần về phía xa, nên chữ càng lên cao càng phải gọn. */
+  /* Khối chữ nằm trong khoảng lối đi giữa hai hàng cây và hai chậu hoa: khe
+     giữa hai chậu hoa lệch trái chừng 8u so với giữa trang */
   .pane--artists .pane-body {
-    padding-top: calc(var(--u) * 140);
+    padding-top: calc(var(--u) * 150);
+    padding-inline: calc(var(--u) * 32) calc(var(--u) * 48);
   }
   .pane--artists .section-head .eyebrow {
     font-size: calc(var(--u) * 10);
@@ -1178,9 +1181,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: calc(var(--u) * 8);
-    width: calc(var(--u) * 228);
-    margin-top: calc(var(--u) * 4);
+    gap: calc(var(--u) * 14);
+    width: calc(var(--u) * 184);
+    margin-top: calc(var(--u) * 8);
   }
   .artist-intro .body-text {
     font-size: calc(var(--u) * 13.5);
