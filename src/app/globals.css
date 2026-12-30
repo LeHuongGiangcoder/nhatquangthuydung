@@ -1156,19 +1156,20 @@
   /* ── 4. Lối đi trong vườn: lời mời đêm nhạc ──
      Lối đi hẹp dần về phía xa, nên chữ càng lên cao càng phải gọn. */
   .pane--artists .pane-body {
-    padding-top: calc(var(--u) * 151);
+    padding-top: calc(var(--u) * 140);
   }
   .pane--artists .section-head .eyebrow {
     font-size: calc(var(--u) * 10);
     letter-spacing: 0.12em;
   }
-  /* Tiêu đề nằm trên lối đi sáng giữa hai hàng cây: giữ trong lối đi, thêm
-     quầng kem mờ để hai đầu chữ không chìm vào bụi cây xanh */
+  /* Lối đi hẹp dần về phía đài phun nước: tiêu đề xuống hai dòng để nằm gọn
+     trong lối đi, không lấn sang hai hàng cây xanh */
   .pane--artists .display-2 {
-    font-size: calc(var(--u) * 32);
-    text-shadow:
-      0 0 calc(var(--u) * 6) rgb(250 245 235 / 0.95),
-      0 0 calc(var(--u) * 14) rgb(250 245 235 / 0.8);
+    max-width: calc(var(--u) * 190);
+    font-size: calc(var(--u) * 38);
+    line-height: 1.02;
+    white-space: normal;
+    text-wrap: balance;
   }
   .pane--artists .section-divider {
     max-width: calc(var(--u) * 140);
@@ -1178,8 +1179,8 @@
     flex-direction: column;
     align-items: center;
     gap: calc(var(--u) * 8);
-    width: calc(var(--u) * 236);
-    margin-top: calc(var(--u) * 6);
+    width: calc(var(--u) * 228);
+    margin-top: calc(var(--u) * 4);
   }
   .artist-intro .body-text {
     font-size: calc(var(--u) * 13.5);
@@ -1369,7 +1370,8 @@
   .sc-piano {
     position: absolute;
     left: calc(var(--u) * 136);
-    bottom: calc(var(--u) * 14 + var(--sc-garden));
+    /* Lùi về phía người xem, cách thành đài phun nước một khoảng lối đi */
+    bottom: calc(var(--u) * -26 + var(--sc-garden));
     z-index: 3;
     width: calc(var(--u) * 104);
     pointer-events: none;
