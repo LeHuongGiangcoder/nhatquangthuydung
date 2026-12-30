@@ -1158,18 +1158,28 @@
   /* Khối chữ nằm trong khoảng lối đi giữa hai hàng cây và hai chậu hoa: khe
      giữa hai chậu hoa lệch trái chừng 8u so với giữa trang */
   .pane--artists .pane-body {
-    padding-top: calc(var(--u) * 150);
+    padding-top: calc(var(--u) * 96);
     padding-inline: calc(var(--u) * 32) calc(var(--u) * 48);
   }
+  /* Mặt đất: cả khối ngả ra sau quanh mép dưới, điểm tụ ở đài phun nước.
+     Multiply cho mực ăn vào nền đất thay vì nổi lên trên. */
+  .artist-ground {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: perspective(calc(var(--u) * 560)) rotateX(38deg);
+    transform-origin: 50% 100%;
+    mix-blend-mode: multiply;
+  }
   .pane--artists .section-head .eyebrow {
-    font-size: calc(var(--u) * 10);
+    font-size: calc(var(--u) * 13);
     letter-spacing: 0.12em;
   }
   /* Lối đi hẹp dần về phía đài phun nước: tiêu đề xuống hai dòng để nằm gọn
      trong lối đi, không lấn sang hai hàng cây xanh */
   .pane--artists .display-2 {
-    max-width: calc(var(--u) * 190);
-    font-size: calc(var(--u) * 38);
+    max-width: calc(var(--u) * 230);
+    font-size: calc(var(--u) * 48);
     line-height: 1.02;
     white-space: normal;
     text-wrap: balance;
@@ -1182,11 +1192,11 @@
     flex-direction: column;
     align-items: center;
     gap: calc(var(--u) * 14);
-    width: calc(var(--u) * 184);
+    width: calc(var(--u) * 176);
     margin-top: calc(var(--u) * 8);
   }
   .artist-intro .body-text {
-    font-size: calc(var(--u) * 13.5);
+    font-size: calc(var(--u) * 14.5);
     line-height: 1.5;
   }
   .music-time {
